@@ -1,0 +1,2337 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jam Koi - ঢাকায় এখন জ্যাম কই?</title>
+<meta name="description" content="জ্যামের কারণ + বিকল্প রাস্তা, বাংলায়, মানুষের রিপোর্ট থেকে">
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.webmanifest">
+
+<!-- Open Graph (ফেসবুক/মেসেঞ্জার/হোয়াটসঅ্যাপ প্রিভিউ) — og-image.png ফাইলটি index.html-এর পাশেই রাখুন -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jam Koi">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:title" content="Jam Koi - ঢাকায় এখন জ্যাম কই?">
+<meta property="og:description" content="জ্যামের কারণ + বিকল্প রাস্তা, বাংলায়, মানুষের রিপোর্ট থেকে">
+<meta property="og:image" content="https://jamkoi.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jam Koi - ঢাকায় এখন জ্যাম কই?">
+<meta property="og:url" content="https://jamkoi.netlify.app">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0b0f14;
+    --bg-elev:#121820;
+    --bg-elev2:#1a222c;
+    --bg-elev3:#212b37;
+    --line:#242e3a;
+    --ink:#eef3f8;
+    --ink-dim:#93a3b5;
+    --ink-faint:#5e6f82;
+
+    --green:#1fb866;
+    --green-soft:#12331f;
+    --green-glow:rgba(31,184,102,.35);
+
+    --yellow:#f0b429;
+    --yellow-soft:#3a2d10;
+    --yellow-glow:rgba(240,180,41,.35);
+
+    --red:#ef4444;
+    --red-soft:#3a1414;
+    --red-glow:rgba(239,68,68,.4);
+
+    --accent:#3aa0ff;
+    --radius:18px;
+    --radius-sm:12px;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(58,160,255,.10), transparent 60%),
+      radial-gradient(700px 500px at 110% 10%, rgba(239,68,68,.08), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Hind Siliguri',system-ui,sans-serif;
+    min-height:100%;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 40px;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter:blur(14px);
+    background:rgba(11,15,20,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{max-width:720px; margin:0 auto; padding:14px 16px 12px;}
+  .brand-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .logo-badge{
+    width:40px; height:40px; border-radius:12px; flex:none;
+    background:conic-gradient(from 220deg, var(--green), var(--yellow), var(--red), var(--green));
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; box-shadow:0 0 0 3px rgba(255,255,255,.04), 0 6px 18px rgba(0,0,0,.4);
+  }
+  .brand h1{font-size:16.5px; margin:0; font-weight:800; letter-spacing:.2px; line-height:1.25;}
+  .brand .sub{font-size:11px; color:var(--ink-dim); margin-top:1px; font-weight:500;}
+  .clock-pill{display:flex; flex-direction:column; align-items:flex-end; gap:2px; font-variant-numeric:tabular-nums;}
+  .clock{font-size:18px; font-weight:800; letter-spacing:.5px; color:var(--ink);}
+  .clock .ampm{font-size:10.5px; color:var(--ink-dim); margin-right:4px; font-weight:600;}
+  .live-dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--red); margin-left:6px; box-shadow:0 0 0 0 rgba(239,68,68,.6); animation:pulse 1.8s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(239,68,68,.55);}
+    70%{box-shadow:0 0 0 7px rgba(239,68,68,0);}
+    100%{box-shadow:0 0 0 0 rgba(239,68,68,0);}
+  }
+
+  .stats-row{display:flex; gap:8px; margin-top:12px;}
+  .stat-chip{flex:1; background:var(--bg-elev); border:1px solid var(--line); border-radius:14px; padding:9px 10px; text-align:center;}
+  .stat-chip b{display:block; font-size:17px; font-weight:800;}
+  .stat-chip span{font-size:10px; color:var(--ink-dim); font-weight:600;}
+  .stat-chip.c-green b{color:var(--green);}
+  .stat-chip.c-red b{color:var(--red);}
+  .stat-chip.c-accent b{color:var(--accent);}
+
+  /* ---------- Tabs (location groups) ---------- */
+  .tabs-row{display:flex; gap:8px; margin:16px 0 10px; overflow-x:auto; padding-bottom:2px;}
+  .tab-btn{
+    flex:1; min-width:max-content; border:1px solid var(--line); background:var(--bg-elev); color:var(--ink-dim);
+    padding:10px 14px; border-radius:14px; font-family:inherit; font-size:13px; font-weight:700;
+    cursor:pointer; transition:.15s; white-space:nowrap; text-align:center;
+  }
+  .tab-btn.active{background:var(--accent); border-color:var(--accent); color:#06121f;}
+  .tab-btn .cnt{opacity:.75; font-weight:600; font-size:11px;}
+
+  /* ---------- Add area button ---------- */
+  .add-area-btn{
+    width:100%; border:1.5px dashed var(--accent); background:rgba(58,160,255,.08); color:var(--accent);
+    padding:13px; border-radius:16px; font-family:inherit; font-size:14.5px; font-weight:800;
+    cursor:pointer; margin-bottom:6px; display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .add-area-btn:active{transform:scale(.98);}
+
+  /* ---------- Filter ---------- */
+  .filter-row{display:flex; gap:8px; margin:14px 0 10px; overflow-x:auto; padding-bottom:2px;}
+  .filter-btn{
+    flex:none; border:1px solid var(--line); background:var(--bg-elev); color:var(--ink-dim);
+    padding:9px 16px; border-radius:999px; font-family:inherit; font-size:13.5px; font-weight:700;
+    cursor:pointer; transition:.15s; white-space:nowrap;
+  }
+  .filter-btn.active{background:var(--accent); border-color:var(--accent); color:#06121f;}
+  .filter-btn .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-left:6px; vertical-align:middle;}
+
+  .section-title{display:flex; align-items:baseline; justify-content:space-between; margin:18px 2px 10px; gap:8px;}
+  .section-title h2{font-size:15px; margin:0; font-weight:800; color:var(--ink);}
+  .section-title span{font-size:11px; color:var(--ink-faint); font-weight:600; white-space:nowrap;}
+
+  /* ---------- Area grid ---------- */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+  @media (min-width:520px){.grid{grid-template-columns:repeat(3,1fr);}}
+
+  .card{
+    position:relative; border-radius:var(--radius); padding:13px 13px 12px;
+    border:1px solid var(--line); background:var(--bg-elev);
+    cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
+    display:flex; flex-direction:column; gap:7px; min-height:118px;
+    overflow:hidden;
+  }
+  .card:active{transform:scale(.96);}
+  .card.lv-green{background:linear-gradient(160deg, var(--green-soft), var(--bg-elev) 65%); box-shadow: inset 0 0 0 1px rgba(31,184,102,.25);}
+  .card.lv-yellow{background:linear-gradient(160deg, var(--yellow-soft), var(--bg-elev) 65%); box-shadow: inset 0 0 0 1px rgba(240,180,41,.3);}
+  .card.lv-red{background:linear-gradient(160deg, var(--red-soft), var(--bg-elev) 65%); box-shadow: inset 0 0 0 1px rgba(239,68,68,.35);}
+  /* কোনো রিপোর্ট নেই / ডেটা আসেনি = ধূসর (কখনও সবুজ নয়) */
+  .card.lv-none{background:var(--bg-elev); box-shadow: inset 0 0 0 1px rgba(147,163,181,.22);}
+  .card.stale{opacity:.6; filter:saturate(.55);}
+  .card.hl{animation:hl 1.2s ease 3; border-color:var(--accent);}
+  @keyframes hl{0%,100%{box-shadow:0 0 0 0 rgba(58,160,255,0);} 50%{box-shadow:0 0 0 5px rgba(58,160,255,.45);}}
+  .none-msg{font-size:12px; color:var(--ink-dim); font-weight:700; line-height:1.5; margin-top:auto; padding-top:6px;}
+  .stale-chip{align-self:flex-start; font-size:10px; font-weight:800; color:var(--ink-dim); background:rgba(147,163,181,.16); padding:3px 8px; border-radius:999px;}
+
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:6px;}
+  .card-name{font-size:14px; font-weight:700; line-height:1.2;}
+  .new-badge{
+    font-size:9.5px; font-weight:800; color:#06121f; background:var(--yellow); padding:2px 6px; border-radius:6px;
+    flex:none; margin-top:1px;
+  }
+  .level-badge{
+    align-self:flex-start; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .level-badge .ball{width:8px; height:8px; border-radius:50%; flex:none;}
+  .lv-green .level-badge{background:rgba(31,184,102,.16); color:var(--green);}
+  .lv-green .level-badge .ball{background:var(--green); box-shadow:0 0 8px var(--green-glow);}
+  .lv-yellow .level-badge{background:rgba(240,180,41,.16); color:var(--yellow);}
+  .lv-yellow .level-badge .ball{background:var(--yellow); box-shadow:0 0 8px var(--yellow-glow);}
+  .lv-red .level-badge{background:rgba(239,68,68,.18); color:#ff8585;}
+  .lv-red .level-badge .ball{background:var(--red); box-shadow:0 0 8px var(--red-glow);}
+
+  .card-cause{font-size:10.5px; color:var(--ink-dim); font-weight:700;}
+  .card-updated{font-size:10px; color:var(--ink-faint); font-weight:600; margin-top:auto;}
+
+  .empty-msg{grid-column:1/-1; text-align:center; padding:30px 10px; color:var(--ink-faint); font-size:13px; font-weight:600;}
+
+  /* ---------- Protest / road-closed section ---------- */
+  .protest-card{
+    border:1.5px solid rgba(239,68,68,.35); background:linear-gradient(160deg, rgba(239,68,68,.08), var(--bg-elev) 70%);
+    border-radius:20px; padding:14px; margin-top:4px;
+  }
+  .protest-head{display:flex; align-items:center; gap:8px; margin-bottom:10px;}
+  .protest-head h2{font-size:15px; margin:0; font-weight:800; color:#ff8585;}
+  .protest-filter-row{display:flex; gap:6px; margin-bottom:10px; overflow-x:auto; padding-bottom:2px;}
+  .pf-btn{
+    flex:none; border:1px solid var(--line); background:var(--bg-elev2); color:var(--ink-dim);
+    padding:7px 12px; border-radius:999px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
+  }
+  .pf-btn.active{background:var(--red); border-color:var(--red); color:#fff;}
+  .protest-list{display:flex; flex-direction:column; gap:8px;}
+  .protest-item{background:var(--bg-elev2); border:1px solid rgba(239,68,68,.25); border-radius:14px; padding:11px 12px;}
+  .protest-item .pi-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .protest-item .pi-area{font-weight:800; font-size:14px;}
+  .protest-item .pi-time{font-size:10.5px; color:var(--ink-faint); font-weight:700; white-space:nowrap;}
+  .protest-item .pi-cause{font-size:12px; color:#ff8585; font-weight:700; margin-top:4px;}
+  .protest-item .pi-road{font-size:11.5px; color:var(--ink-dim); font-weight:600; margin-top:3px;}
+  .protest-item .pi-alt{font-size:11.5px; color:var(--green); font-weight:700; margin-top:3px;}
+  .protest-empty{
+    text-align:center; padding:20px 10px; color:var(--green); font-weight:700; font-size:13px;
+    background:rgba(31,184,102,.08); border:1px solid rgba(31,184,102,.25); border-radius:14px;
+  }
+
+  .confirm-btn{
+    margin-top:8px; border:1px solid var(--line); background:var(--bg-elev); color:var(--accent); font-family:inherit; font-size:11px;
+    font-weight:800; cursor:pointer; padding:5px 11px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;
+  }
+  .confirm-btn:active{opacity:.6;}
+  .confirm-btn.done{color:var(--ink-faint); cursor:default; background:transparent;}
+  .confirm-btn:disabled{opacity:.5; cursor:default;}
+
+  /* ---------- Feed ---------- */
+  .feed{display:flex; flex-direction:column; gap:8px;}
+  .feed-item{
+    background:var(--bg-elev); border:1px solid var(--line);
+    border-radius:14px; padding:10px 12px; animation:slideIn .35s ease;
+  }
+  @keyframes slideIn{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:translateY(0);}}
+  .feed-row{display:flex; align-items:center; gap:10px;}
+  .feed-ball{width:10px; height:10px; border-radius:50%; flex:none;}
+  .feed-ball.green{background:var(--green); box-shadow:0 0 8px var(--green-glow);}
+  .feed-ball.yellow{background:var(--yellow); box-shadow:0 0 8px var(--yellow-glow);}
+  .feed-ball.red{background:var(--red); box-shadow:0 0 8px var(--red-glow);}
+  .feed-text{font-size:13px; line-height:1.35;}
+  .feed-text b{font-weight:800;}
+  .feed-time{margin-left:auto; font-size:10px; color:var(--ink-faint); font-weight:700; white-space:nowrap; flex:none;}
+
+  /* ---------- CTA floating ---------- */
+  .fab-report{
+    position:fixed; right:18px; bottom:calc(18px + var(--safe-bottom)); z-index:50;
+    background:linear-gradient(135deg,#ff6a6a,var(--red));
+    color:#fff; border:none; border-radius:999px; padding:14px 20px;
+    font-family:inherit; font-weight:800; font-size:14px; display:flex; align-items:center; gap:8px;
+    box-shadow:0 10px 25px rgba(239,68,68,.45); cursor:pointer;
+  }
+  .fab-report:active{transform:scale(.95);}
+
+  footer{text-align:center; padding:28px 10px 10px; color:var(--ink-faint); font-size:11px; font-weight:600; line-height:1.75;}
+  footer .disclaimer{color:var(--ink-dim); font-weight:700; font-size:11.5px; display:block; margin-bottom:6px;}
+  footer b{color:var(--ink-dim);}
+
+  /* ---------- Modal shared ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(4,6,9,.72); backdrop-filter:blur(3px);
+    display:flex; align-items:flex-end; justify-content:center; z-index:100;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .overlay.show{opacity:1; pointer-events:auto;}
+  @media (min-width:600px){.overlay{align-items:center;}}
+
+  .sheet{
+    width:100%; max-width:480px; background:var(--bg-elev2); border:1px solid var(--line);
+    border-radius:24px 24px 0 0; padding:20px 18px calc(22px + var(--safe-bottom));
+    transform:translateY(30px); transition:transform .25s cubic-bezier(.2,.9,.3,1.2);
+    max-height:88vh; overflow-y:auto;
+  }
+  @media (min-width:600px){.sheet{border-radius:24px; transform:translateY(10px);}}
+  .overlay.show .sheet{transform:translateY(0);}
+
+  .sheet-handle{width:40px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 14px;}
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .sheet-head h3{font-size:17px; margin:0; font-weight:800;}
+  .close-x{background:var(--bg-elev); border:1px solid var(--line); color:var(--ink-dim); width:32px; height:32px; border-radius:10px; font-size:16px; cursor:pointer; flex:none;}
+
+  .warn-banner{
+    display:flex; gap:9px; align-items:flex-start; background:rgba(240,180,41,.1); border:1px solid rgba(240,180,41,.35);
+    border-radius:14px; padding:11px 12px; margin-bottom:16px;
+  }
+  .warn-banner .wi{font-size:18px; flex:none; line-height:1;}
+  .warn-banner p{margin:0; font-size:12px; font-weight:700; color:var(--yellow); line-height:1.5;}
+
+  .field-label{font-size:12.5px; font-weight:700; color:var(--ink-dim); margin:16px 0 8px;}
+  .level-choice{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .lv-opt{
+    border:1.5px solid var(--line); background:var(--bg-elev); border-radius:14px; padding:12px 6px;
+    text-align:center; cursor:pointer; font-family:inherit; color:var(--ink-dim); font-weight:700; font-size:12px;
+    display:flex; flex-direction:column; align-items:center; gap:6px; transition:.15s;
+  }
+  .lv-opt .emo{font-size:22px;}
+  .lv-opt[data-lv="green"].sel{border-color:var(--green); background:var(--green-soft); color:var(--green); box-shadow:0 0 0 3px rgba(31,184,102,.18);}
+  .lv-opt[data-lv="yellow"].sel{border-color:var(--yellow); background:var(--yellow-soft); color:var(--yellow); box-shadow:0 0 0 3px rgba(240,180,41,.18);}
+  .lv-opt[data-lv="red"].sel{border-color:var(--red); background:var(--red-soft); color:#ff8585; box-shadow:0 0 0 3px rgba(239,68,68,.2);}
+  .lv-opt:disabled{opacity:.3; cursor:not-allowed;}
+
+  .minute-row{display:flex; align-items:center; gap:12px; background:var(--bg-elev); border:1px solid var(--line); border-radius:14px; padding:6px 8px;}
+  .minute-btn{width:38px; height:38px; border-radius:10px; border:none; background:var(--bg-elev2); color:var(--ink); font-size:19px; font-weight:800; cursor:pointer; font-family:inherit;}
+  .minute-val{flex:1; text-align:center; font-size:19px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .minute-val small{display:block; font-size:10px; color:var(--ink-dim); font-weight:600; margin-top:1px;}
+
+  select.name-input, input.name-input{
+    width:100%; background:var(--bg-elev); border:1px solid var(--line); color:var(--ink);
+    border-radius:14px; padding:13px 14px; font-family:inherit; font-size:14.5px; font-weight:600;
+  }
+  select.name-input{appearance:auto;}
+  input.name-input::placeholder{color:var(--ink-faint); font-weight:500;}
+  input.name-input:focus, select.name-input:focus{outline:none; border-color:var(--accent);}
+
+  .extra-fields{margin-top:4px;}
+
+  .submit-btn{
+    width:100%; margin-top:20px; border:none; border-radius:16px; padding:15px; font-family:inherit;
+    font-size:15.5px; font-weight:800; cursor:pointer; color:#06121f;
+    background:linear-gradient(135deg,#4db7ff,var(--accent));
+    box-shadow:0 10px 22px rgba(58,160,255,.3);
+  }
+  .submit-btn:active{transform:scale(.98);}
+  .submit-btn:disabled{opacity:.5; cursor:not-allowed;}
+
+  /* ---------- Share sheet ---------- */
+  .share-card-wrap{display:flex; justify-content:center; margin-bottom:16px;}
+  #shareImg{width:100%; max-width:380px; aspect-ratio:1080/1350; height:auto; border-radius:20px; box-shadow:0 20px 40px rgba(0,0,0,.5); display:block; background:var(--bg-elev); -webkit-touch-callout:default; -webkit-user-select:auto; user-select:auto;}
+  .share-actions{display:flex; gap:10px;}
+  .share-btn{
+    flex:1; border:none; border-radius:14px; padding:14px 8px; font-family:inherit; font-weight:800; font-size:13px;
+    cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; color:#fff;
+  }
+  .share-btn.fb{background:linear-gradient(135deg,#2d7dff,#1456c9);}
+  .share-btn.dl{background:var(--bg-elev); color:var(--ink); border:1px solid var(--line);}
+  .share-btn .ic{font-size:18px;}
+  .share-again{display:block; text-align:center; margin-top:14px; color:var(--ink-faint); font-size:12px; font-weight:700; background:none; border:none; font-family:inherit; width:100%; padding:8px; cursor:pointer;}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); z-index:200;
+    background:var(--bg-elev2); border:1px solid var(--line); color:var(--ink); padding:12px 18px; border-radius:14px;
+    font-size:13px; font-weight:700; opacity:0; transition:.25s ease; box-shadow:0 10px 25px rgba(0,0,0,.4);
+    max-width:86vw; text-align:center; pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* ---------- Beta / status / notes ---------- */
+  [hidden]{display:none !important;}
+  .beta-bar{
+    text-align:center; font-size:11.5px; font-weight:800; color:var(--yellow);
+    background:rgba(240,180,41,.1); border:1px solid rgba(240,180,41,.3);
+    border-radius:999px; padding:4px 12px; margin:0 auto 10px; width:max-content; max-width:100%;
+  }
+  .net-banner{
+    margin:12px 0 0; padding:11px 13px; border-radius:14px; font-size:12.5px; font-weight:700; line-height:1.5;
+    background:rgba(240,180,41,.1); border:1px solid rgba(240,180,41,.35); color:var(--yellow);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .net-banner.bad{background:rgba(239,68,68,.1); border-color:rgba(239,68,68,.4); color:#ff8585;}
+  .net-banner button{flex:none; border:1px solid currentColor; background:none; color:inherit; font-family:inherit; font-weight:800; font-size:12px; border-radius:999px; padding:6px 12px; cursor:pointer;}
+  .grid-note{font-size:11px; color:var(--ink-faint); font-weight:600; margin:-4px 2px 10px; line-height:1.55;}
+  .rl-note{margin-top:12px; font-size:12px; font-weight:700; color:var(--yellow); background:rgba(240,180,41,.1); border:1px solid rgba(240,180,41,.3); border-radius:12px; padding:9px 11px; line-height:1.5;}
+  .private-note{font-size:10.5px; color:var(--ink-faint); font-weight:600; margin-top:6px; line-height:1.5;}
+  .share-hint{text-align:center; font-size:12px; color:var(--ink-dim); font-weight:700; margin:0 0 14px;}
+  .feed-item.old, .protest-item.old{opacity:.6;}
+  .card-alt{font-size:10.5px; color:var(--green); font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .fi-alt{font-size:11.5px; color:var(--green); font-weight:700; margin:5px 0 0 20px;}
+  .fi-note{font-size:10.5px; color:var(--ink-faint); font-weight:700; margin:6px 0 0 20px;}
+  .fi-act{margin-left:20px;}
+  .stat-chip b{min-height:1.2em;}
+  .protest-empty.neutral{color:var(--ink-dim); background:var(--bg-elev); border-color:var(--line); line-height:1.6;}
+  footer .fine{display:block; margin-top:8px; font-size:10.5px; color:var(--ink-faint); font-weight:600;}
+
+  ::-webkit-scrollbar{width:0; height:0;}
+
+  /* ===== Jam Koi v4 additions ===== */
+  .jk-strip{margin:8px 14px 0; padding:8px 10px; border-radius:10px; background:rgba(240,180,41,.16); color:var(--ink); font-size:12px; font-weight:700; line-height:1.55;}
+  .jk-strip a, footer .disclaimer a, .terms-body a{color:var(--accent); text-decoration:underline; white-space:nowrap; cursor:pointer;}
+  .jk-box{margin:10px 0;}
+  .mini{display:flex; align-items:center; gap:8px; background:var(--bg-elev); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:6px; cursor:pointer; font-size:13px;}
+  .mini .mdot{width:12px; height:12px; border-radius:50%; background:#5e6f82; flex:none;}
+  .mini.lv-green .mdot{background:var(--green);}
+  .mini.lv-yellow .mdot{background:var(--yellow);}
+  .mini.lv-red .mdot{background:var(--red);}
+  .mini b{font-weight:800;}
+  .mini .mt{margin-left:auto; font-size:11px; color:var(--ink-dim); font-weight:700; text-align:right;}
+  .fav{margin-left:auto; background:none; border:none; color:var(--yellow); font-size:19px; line-height:1; cursor:pointer; padding:2px 4px;}
+  .vchip{display:inline-block; margin-top:5px; padding:3px 8px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--bg-elev3); color:var(--ink-dim);}
+  .vchip.verified{color:var(--green);}
+  .vchip.high{color:#6ee7a8; background:var(--green-soft);}
+  .vchip.u{color:var(--yellow); background:var(--yellow-soft);}
+  .card.tent{opacity:.85;}
+  .leftbar{height:4px; border-radius:4px; background:rgba(255,255,255,.12); margin-top:7px; overflow:hidden;}
+  .leftbar i{display:block; height:100%; background:var(--ink-dim);}
+  .left-t{font-size:10.5px; color:var(--ink-dim); font-weight:700; margin-top:3px;}
+  .e999{margin-top:5px; font-size:11px; font-weight:800; color:#ff8585;}
+  .vline{font-size:11px; color:var(--ink-dim); font-weight:700; margin-top:4px;}
+  .confirm-btn.dsp{color:var(--green); margin-left:6px;}
+  .rainbtn{border:1px solid var(--line); background:var(--bg-elev); color:var(--accent); border-radius:999px; padding:5px 11px; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;}
+  .jk-map{background:var(--bg-elev); border:1px solid var(--line); border-radius:14px; padding:10px; color:var(--ink-dim);}
+  .terms-body{font-size:13.5px; line-height:1.7; color:var(--ink-dim);}
+  .terms-body p{margin:8px 0;}
+</style>
+</head>
+<body>
+<noscript><div style="padding:24px;font-family:sans-serif;color:#eef3f8;background:#0b0f14">এই সাইট চালাতে JavaScript চালু করুন।</div></noscript>
+<header class="top">
+  <div class="top-inner">
+    <div class="beta-bar" id="betaBar">বিটা - রিপোর্ট জমছে</div>
+    <div class="brand-row">
+      <div class="brand">
+        <div class="logo-badge">🚦</div>
+        <div>
+          <h1>ঢাকায় এখন জ্যাম কই?</h1>
+          <div class="sub">রিয়েল মানুষ, রিয়েল রিপোর্ট <span class="live-dot"></span></div>
+        </div>
+      </div>
+      <div class="clock-pill">
+        <div class="clock" id="clockEl">--:--</div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-chip c-accent"><b id="statTotal">—</b><span>আজকের রিপোর্ট</span></div>
+      <div class="stat-chip c-green"><b id="statGreen">—</b><span>ফাঁকা এলাকা</span></div>
+      <div class="stat-chip c-red"><b id="statRed">—</b><span>ভয়াবহ জ্যাম</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="jk-strip">জনগণের অযাচাইকৃত রিপোর্ট — অফিসিয়াল নয় · ১০০% মানুষের রিপোর্ট · কোনো ডেমো/বট নেই · <a id="termsLink" href="#terms">শর্তাবলী</a></div>
+
+<div class="wrap">
+
+  <div class="net-banner" id="netBanner" hidden></div>
+
+  <div class="jk-box"><input type="search" class="name-input" id="jkSearch" placeholder="🔍 এলাকা খুঁজুন — বাংলা বা ইংরেজিতে (uttara, mirpur…)" autocomplete="off" maxlength="30"><div id="jkSearchRes"></div></div>
+  <div id="jkFav"></div>
+  <div class="jk-box"><button type="button" class="add-area-btn" id="jkNearBtn">📍 আমার কাছের এলাকা</button><div id="jkNearRes"></div></div>
+  <div class="section-title"><h2>🔥 এখন সবচেয়ে খারাপ ৫ এলাকা</h2><span>শুধু যাচাইকৃত</span></div>
+  <div id="jkTop"></div>
+  <div id="jkRain"></div>
+
+  <div class="tabs-row" id="tabsRow"></div>
+
+  <button class="add-area-btn" id="addAreaBtn">+ নতুন এলাকা প্রস্তাব করুন</button>
+
+  <div class="filter-row" id="filterRow">
+    <button class="filter-btn active" data-filter="all">সব</button>
+    <button class="filter-btn" data-filter="green">ফাঁকা <span class="dot" style="background:var(--green)"></span></button>
+    <button class="filter-btn" data-filter="jam">জ্যাম <span class="dot" style="background:var(--red)"></span></button>
+  </div>
+
+  <div class="section-title">
+    <h2>এলাকাভিত্তিক অবস্থা</h2>
+    <span id="areaCountLabel">০ এলাকা</span>
+  </div>
+  <div class="grid-note">ধূসর কার্ড = এখনো কোনো রিপোর্ট নেই। "যাচাই হয়নি" = মাত্র একজনের রিপোর্ট। জ্যামের রিপোর্ট ৪৫ মিনিট পর পুরনো (ঝাপসা) হয়, ২ ঘণ্টা পর মুছে যায়।</div>
+  <div class="grid" id="areaGrid"></div>
+
+  <div class="section-title">
+    <h2>⚠️ আন্দোলন / রাস্তা বন্ধ কোথায়?</h2>
+  </div>
+  <div class="protest-card">
+    <div class="protest-filter-row" id="protestFilterRow">
+      <button class="pf-btn active" data-pf="all">সব</button>
+      <button class="pf-btn" data-pf="protest">আন্দোলন</button>
+      <button class="pf-btn" data-pf="closed">রাস্তা বন্ধ</button>
+      <button class="pf-btn" data-pf="accident">দুর্ঘটনা</button>
+    </div>
+    <div class="protest-list" id="protestList"></div>
+  </div>
+
+  <div class="section-title"><h2>🗺️ প্রধান করিডর</h2><span>Schematic map</span></div>
+  <div class="jk-map" id="jkMap"></div>
+
+  <div class="section-title">
+    <h2>লাইভ ফিড</h2>
+    <span>সাম্প্রতিক ১০টি রিপোর্ট</span>
+  </div>
+  <div class="feed" id="feedList"></div>
+
+  <footer>
+    <span class="disclaimer">রিপোর্ট ভুল বা পুরনো হতে পারে। যাত্রার আগে যাচাই করে নিন। রিপোর্টের যথার্থতার জন্য জ্যাম কই দায়ী নয়। গাড়ি চালানোর সময় রিপোর্ট করবেন না। <a id="termsLink2" href="#terms">শর্তাবলী</a></span>
+    সম্পূর্ণ বেনামী রিপোর্টিং — কোনো নাম, ফোন নম্বর, ছবি বা লোকেশন সংগ্রহ করা হয় না। সব রিপোর্ট ও ডিভাইস কোড ৩০ দিন পর স্বয়ংক্রিয়ভাবে মুছে যায়।
+    <span class="fine">স্প্যাম ঠেকাতে আপনার ফোনের একটি এলোমেলো কোড (নাম/ফোন নয়) সার্ভারে গোপনে রাখা হয়; এটি পাবলিকে দেখানো হয় না।</span>
+    <br>বানিয়েছে <b>জ্যাম কই টিম</b> ❤️ — ঢাকাবাসীর জন্য
+  </footer>
+</div>
+
+<button class="fab-report" id="fabReportBtn">📍 রিপোর্ট করুন</button>
+
+<!-- Report Sheet -->
+<div class="overlay" id="reportOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3>জ্যামের অবস্থা জানান</h3>
+      <button class="close-x" id="closeReportBtn" type="button">✕</button>
+    </div>
+
+    <div class="warn-banner">
+      <span class="wi">🛡️</span>
+      <p>নিরাপদ দূরত্ব থেকে রিপোর্ট করুন। আন্দোলনের কাছে গিয়ে ছবি তুলবেন না। গাড়ি চালানোর সময় রিপোর্ট করবেন না। রিপোর্ট সম্পূর্ণ বেনামী — কোনো নাম বা ছবি লাগবে না।</p>
+    </div>
+
+    <div class="field-label">এলাকা</div>
+    <select class="name-input" id="areaSelect"></select>
+
+    <div class="field-label">কিসের রিপোর্ট?</div>
+    <select class="name-input" id="causeSelect"></select>
+
+    <div class="field-label" id="levelLabel">জ্যামের মাত্রা</div>
+    <div class="level-choice" id="levelChoice">
+      <button type="button" class="lv-opt" data-lv="green"><span class="emo">🟢</span><span class="lbl">ফাঁকা</span></button>
+      <button type="button" class="lv-opt" data-lv="yellow"><span class="emo">🟡</span><span class="lbl">মাঝারি জ্যাম</span></button>
+      <button type="button" class="lv-opt" data-lv="red"><span class="emo">🔴</span><span class="lbl">ভয়াবহ জ্যাম</span></button>
+    </div>
+
+    <div id="minuteWrap" hidden>
+      <div class="field-label">কতক্ষণ ধরে আটকে আছেন? (মিনিট)</div>
+      <div class="minute-row">
+        <button type="button" class="minute-btn" id="minusBtn">−</button>
+        <div class="minute-val"><span id="minuteNum">১৫</span> মিনিট<small>স্লাইডার টানুন বা + / − চাপুন</small></div>
+        <button type="button" class="minute-btn" id="plusBtn">+</button>
+      </div>
+      <input type="range" min="1" max="120" value="15" id="minuteSlider" style="width:100%; margin-top:10px; accent-color:var(--accent);">
+      <div class="private-note">এটি শুধু আপনার শেয়ার কার্ডে দেখাবে — সার্ভারে জমা হয় না।</div>
+    </div>
+
+    <div id="altWrap" hidden>
+      <div class="field-label">বিকল্প রাস্তা (ঐচ্ছিক — তালিকা থেকে বাছুন)</div>
+      <select class="name-input" id="altRouteSelect"></select>
+    </div>
+
+    <div class="rl-note" id="rlNote" hidden></div>
+
+    <button class="submit-btn" id="submitReportBtn" type="button">রিপোর্ট জমা দিন 🚀</button>
+  </div>
+</div>
+
+<!-- Add Area (proposal) Sheet -->
+<div class="overlay" id="addAreaOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3>নতুন এলাকা প্রস্তাব করুন</h3>
+      <button class="close-x" id="closeAddAreaBtn" type="button">✕</button>
+    </div>
+
+    <div class="warn-banner">
+      <span class="wi">ℹ️</span>
+      <p>প্রস্তাব জমা হলে অ্যাডমিন যাচাই করবেন। অনুমোদন পেলে এলাকাটি সবার জন্য দেখা যাবে — তার আগে নয়।</p>
+    </div>
+
+    <div class="field-label">এলাকার নাম</div>
+    <input type="text" class="name-input" id="newAreaName" placeholder="যেমনঃ পূর্বাচল" maxlength="30" autocomplete="off">
+    <div class="private-note">শুধু বাংলা বা ইংরেজি অক্ষর (২–৩০টি)। সংখ্যা, লিংক বা ফোন নম্বর চলবে না।</div>
+
+    <div class="field-label">জেলা</div>
+    <select class="name-input" id="newAreaDistrict"></select>
+
+    <button class="submit-btn" id="submitAreaBtn" type="button">প্রস্তাব পাঠান ✅</button>
+  </div>
+</div>
+
+<!-- Share Sheet -->
+<div class="overlay" id="shareOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3>আপনার জ্যাম কার্ড প্রস্তুত! 🎉</h3>
+      <button class="close-x" id="closeShareBtn" type="button">✕</button>
+    </div>
+
+    <div class="share-card-wrap">
+      <img id="shareImg" alt="আপনার জ্যাম কার্ড" width="1080" height="1350">
+    </div>
+    <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
+    <p class="share-hint">📌 ছবিতে চেপে ধরে রাখুন → “ছবি সংরক্ষণ / Save image” চাপুন</p>
+
+    <div class="share-actions">
+      <button class="share-btn fb" id="fbShareBtn" type="button"><span class="ic">📘</span>ফেসবুকে শেয়ার করো</button>
+      <button class="share-btn dl" id="dlShareBtn" type="button"><span class="ic">⬇️</span>ছবি ডাউনলোড করো</button>
+    </div>
+    <button class="share-again" id="reportAgainBtn" type="button">+ আরেকটি রিপোর্ট করুন</button>
+  </div>
+</div>
+
+<!-- Terms -->
+<div class="overlay" id="termsOverlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h3>শর্তাবলী ও গোপনীয়তা</h3><button class="close-x" id="closeTermsBtn" type="button">✕</button></div>
+    <div class="terms-body">
+      <p>• জ্যাম কই সাধারণ মানুষের অযাচাইকৃত রিপোর্ট দেখায়। এটি অফিসিয়াল তথ্য নয়।</p>
+      <p>• রিপোর্ট ভুল, পুরনো বা দেরিতে আসা হতে পারে। রুট বদল, দেরি বা যেকোনো ক্ষতির দায় জ্যাম কই নেয় না। যাত্রার আগে নিজে যাচাই করুন।</p>
+      <p>• গাড়ি চালানোর সময় রিপোর্ট করবেন না। জরুরি প্রয়োজনে ৯৯৯-এ কল করুন।</p>
+      <p>• নাম, ফোন, ছবি বা GPS লোকেশন সংরক্ষণ করা হয় না। শুধু একটি এলোমেলো ডিভাইস কোড (device_id) আপনার ফোনের localStorage-এ থাকে, যা কেবল রিপোর্টের সীমা ঠিক রাখতে ব্যবহার হয়।</p>
+      <p>• সার্ভারের রিপোর্ট ও ডিভাইস-কোড লগ ৩০ দিন পর স্বয়ংক্রিয়ভাবে মুছে যায়।</p>
+      <p>• নিষিদ্ধ: ছবি/ভিডিও, মন্তব্য বা মুক্ত লেখা, পুলিশ/RAB ট্যাগ, রাজনৈতিক দল বা নেতার নাম, স্লোগান, দাবি, আয়োজক, ব্যক্তির নাম/নম্বর/গাড়ির নম্বর, লিংক।</p>
+      <p id="termsContact"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   ★ এখানে আপনার Supabase তথ্য বসান — শুধু নিচের দুটি লাইন বদলাবেন ★
+   Supabase Dashboard → উপরের "Connect" বাটন (অথবা Settings → API Keys)
+     • SUPABASE_URL  = Project URL            (https://xxxxxxxx.supabase.co)
+     • SUPABASE_KEY  = Publishable key        (sb_publishable_... দিয়ে শুরু)
+   ⚠ "secret" বা "service_role" কী এখানে কখনো বসাবেন না!
+   ============================================================ */
+window.JAMKOI_CONFIG = {
+  SUPABASE_URL: "https://jdqniptsdziarxtwttyd.supabase.co",
+  SUPABASE_KEY: "sb_publishable__3kbv0NEOBviQ6OmCZFITA_Cwb-fhq8",
+  CONTACT_EMAIL: "mhsiddique672@gmail.com"
+};
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ============ CONFIG ============ */
+var CFG = window.JAMKOI_CONFIG || {};
+var SB_URL = String(CFG.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+var SB_KEY = String(CFG.SUPABASE_KEY || "").trim();
+var SITE_URL = "https://jamkoi.netlify.app";
+var SITE_DOMAIN = "jamkoi.netlify.app";
+var CONTACT_EMAIL = String(CFG.CONTACT_EMAIL || "").trim();
+
+var FRESH_MS = 90 * 60 * 1000;            // এর বেশি পুরনো রিপোর্ট ঝাপসা "পুরনো" দেখায়
+var PROTEST_WINDOW_MS = 2 * 60 * 60 * 1000;
+var NEW_BADGE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+var POLL_MS = 120 * 1000;               // ২ মিনিট; ব্যর্থ হলে দ্বিগুণ করে বাড়ে (সর্বোচ্চ ১৫ মিনিট)
+var POLL_MAX = 15 * 60 * 1000;
+var RATE_LIMIT_MS = 10 * 60 * 1000;       // ১ এলাকা × ১ ডিভাইস × ১০ মিনিটে ১টি রিপোর্ট
+// সার্ভার (SQL) শুধু গত ৩ ঘণ্টার রিপোর্ট পাঠায়; ৩ ঘণ্টার পর কার্ড আবার "তথ্য নেই" হয়।
+
+/* ============ CONFIG: AREAS ============ */
+
+var BUILTIN_AREAS = [
+  // --- original 24 (city unless noted) ---
+  {id:"uttara", name:"উত্তরা", group:"city"},
+  {id:"airport", name:"এয়ারপোর্ট", group:"city"},
+  {id:"banani", name:"বনানী", group:"city"},
+  {id:"gulshan", name:"গুলশান", group:"city"},
+  {id:"mirpur10", name:"মিরপুর ১০", group:"city"},
+  {id:"mirpur1", name:"মিরপুর ১", group:"city"},
+  {id:"mohakhali", name:"মহাখালী", group:"city"},
+  {id:"farmgate", name:"ফার্মগেট", group:"city"},
+  {id:"shahbag", name:"শাহবাগ", group:"city"},
+  {id:"motijheel", name:"মতিঝিল", group:"city"},
+  {id:"gulistan", name:"গুলিস্তান", group:"city"},
+  {id:"sadarghat", name:"সদরঘাট", group:"city"},
+  {id:"jatrabari", name:"যাত্রাবাড়ী", group:"entry"},
+  {id:"khilgaon", name:"খিলগাঁও", group:"city"},
+  {id:"bashundhara", name:"বসুন্ধরা", group:"city"},
+  {id:"malibagh", name:"মালিবাগ", group:"city"},
+  {id:"rampura", name:"রামপুরা", group:"city"},
+  {id:"badda", name:"বাড্ডা", group:"city"},
+  {id:"mohammadpur", name:"মোহাম্মদপুর", group:"city"},
+  {id:"dhanmondi", name:"ধানমন্ডি", group:"city"},
+  {id:"mirpurroad", name:"মিরপুর রোড", group:"city"},
+  {id:"gabtoli", name:"গাবতলী", group:"entry"},
+  {id:"savar", name:"সাভার", group:"entry"},
+  {id:"gazipur", name:"গাজীপুর চৌরাস্তা", group:"highway"},
+  // --- 24 new areas ---
+  {id:"karwanbazar", name:"কারওয়ান বাজার", group:"city"},
+  {id:"tejgaon", name:"তেজগাঁও", group:"city"},
+  {id:"kakrail", name:"কাকরাইল", group:"city"},
+  {id:"paltan", name:"পল্টন", group:"city"},
+  {id:"nayapaltan", name:"নয়াপল্টন", group:"city"},
+  {id:"pressclub", name:"প্রেস ক্লাব", group:"city"},
+  {id:"sciencelab", name:"সায়েন্স ল্যাব", group:"city"},
+  {id:"moghbazar", name:"মগবাজার", group:"city"},
+  {id:"sayedabad", name:"সায়েদাবাদ", group:"entry"},
+  {id:"banglamotor", name:"বাংলামোটর", group:"city"},
+  {id:"katabon", name:"কাঁটাবন", group:"city"},
+  {id:"matsyabhaban", name:"মৎস্য ভবন", group:"city"},
+  {id:"asadgate", name:"আসাদ গেট", group:"city"},
+  {id:"manikmiaavenue", name:"মানিক মিয়া এভিনিউ", group:"city"},
+  {id:"newmarket", name:"নিউ মার্কেট", group:"city"},
+  {id:"elephantroad", name:"এলিফ্যান্ট রোড", group:"city"},
+  {id:"mirpur11", name:"মিরপুর ১১", group:"city"},
+  {id:"mirpur12", name:"মিরপুর ১২", group:"city"},
+  {id:"prashikamor", name:"প্রশিকা মোড়", group:"entry"},
+  {id:"demra", name:"ডেমরা", group:"entry"},
+  {id:"dolairpar", name:"দোলাইরপাড়", group:"entry"},
+  {id:"mouchak", name:"মৌচাক", group:"city"},
+  {id:"konabari", name:"কোনাবাড়ী", group:"entry"},
+  {id:"kaliakair", name:"কালিয়াকৈর", group:"entry"},
+  // --- highway-specific additions (named explicitly for the Highway tab) ---
+  {id:"gazaria", name:"গজারিয়া", group:"highway"},
+  {id:"meghnagomti", name:"মেঘনা-গোমতী সেতু", group:"highway"},
+  {id:"daudkandi", name:"দাউদকান্দি", group:"highway"},
+  {id:"ashuganj", name:"আশুগঞ্জ", group:"highway"},
+  {id:"bishwaroad", name:"বিশ্বরোড", group:"highway"},
+  {id:"madhabpur", name:"মাধবপুর", group:"highway"}
+];
+
+var GROUPS = [
+  {id:"city", label:"ঢাকা শহর"},
+  {id:"entry", label:"ঢাকা প্রবেশপথ"},
+  {id:"highway", label:"হাইওয়ে"}
+];
+
+// জেলার কোড (ইংরেজি) ডেটাবেসে যায়; বাংলা নাম শুধু স্ক্রিনে।
+var DISTRICTS = [
+  {code:"dhaka",        name:"ঢাকা",             group:"city"},
+  {code:"gazipur",      name:"গাজীপুর",          group:"entry"},
+  {code:"narayanganj",  name:"নারায়ণগঞ্জ",       group:"entry"},
+  {code:"munshiganj",   name:"মুন্সিগঞ্জ",        group:"entry"},
+  {code:"narsingdi",    name:"নরসিংদী",          group:"entry"},
+  {code:"manikganj",    name:"মানিকগঞ্জ",         group:"entry"},
+  {code:"cumilla",      name:"কুমিল্লা",          group:"highway"},
+  {code:"brahmanbaria", name:"ব্রাহ্মণবাড়িয়া",    group:"highway"},
+  {code:"habiganj",     name:"হবিগঞ্জ",          group:"highway"},
+  {code:"other",        name:"অন্যান্য",          group:"highway"}
+];
+
+var LEVELS = {
+  green:  {label:"ফাঁকা",        emoji:"🟢", color:"#1fb866"},
+  yellow: {label:"মাঝারি জ্যাম", emoji:"🟡", color:"#f0b429"},
+  red:    {label:"ভয়াবহ জ্যাম",  emoji:"🔴", color:"#ef4444"}
+};
+// রাস্তা বন্ধ / আন্দোলনের ক্ষেত্রে: হলুদ = আংশিক বন্ধ, লাল = পুরো বন্ধ
+var CLOSURE_LABELS = {yellow:"আংশিক বন্ধ", red:"পুরো বন্ধ"};
+
+// শুধু এই ৬টি ক্যাটাগরি (ডেটাবেসের CHECK-এও একই ৬টি)
+var CAUSES = {
+  jam:          {label:"জ্যাম",        icon:"🚗"},
+  accident:     {label:"দুর্ঘটনা",      icon:"🚑"},
+  closed:       {label:"রাস্তা বন্ধ",   icon:"🚧"},
+  waterlogging: {label:"জলাবদ্ধতা",    icon:"🌧️"},
+  construction: {label:"নির্মাণ কাজ",   icon:"🏗️"},
+  protest:      {label:"আন্দোলন",       icon:"✊"}
+};
+var CAUSE_ORDER = ["jam","accident","closed","waterlogging","construction","protest"];
+
+// বিকল্প রাস্তা: শুধু picker থেকে (মুক্ত-লেখা নয়)। ডেটাবেসেও একই তালিকা (CHECK)।
+var ALT_ROUTES = {
+  mirpur_road:         "মিরপুর রোড দিয়ে যান",
+  elephant_road:       "এলিফ্যান্ট রোড দিয়ে যান",
+  satmasjid_road:      "সাতমসজিদ রোড দিয়ে যান",
+  kazi_nazrul_avenue:  "কাজী নজরুল ইসলাম এভিনিউ দিয়ে যান",
+  bijoy_sarani:        "বিজয় সরণি দিয়ে যান",
+  progoti_sarani:      "প্রগতি সরণি দিয়ে যান",
+  airport_road:        "এয়ারপোর্ট রোড দিয়ে যান",
+  gulshan_link_road:   "গুলশান লিংক রোড দিয়ে যান",
+  outer_circular_road: "আউটার সার্কুলার রোড দিয়ে যান",
+  flyover:             "ফ্লাইওভার / এলিভেটেড এক্সপ্রেসওয়ে ব্যবহার করুন",
+  metro_rail:          "মেট্রোরেল ব্যবহার করুন",
+  inner_roads:         "ভেতরের সংযোগ সড়ক ব্যবহার করুন",
+  service_road:        "সার্ভিস রোড ব্যবহার করুন",
+  avoid_road:          "এই রাস্তা এড়িয়ে চলুন"
+};
+var ALT_ORDER = ["mirpur_road","elephant_road","satmasjid_road","kazi_nazrul_avenue","bijoy_sarani","progoti_sarani","airport_road","gulshan_link_road","outer_circular_road","flyover","metro_rail","inner_roads","service_road","avoid_road"];
+
+/* ============ STORAGE KEYS ============ */
+var DEVICE_KEY = "jamkoi_device_v1";
+var LAST_KEY = "jamkoi_last_report_v1";
+var CONFIRMED_KEY = "jamkoi_confirmed_v1";
+var MINE_KEY = "jamkoi_mine_v1";
+// আগের ডেমো-সংস্করণের ডেটা (ভুয়া রিপোর্টসহ) — এগুলো মুছে ফেলা হয়
+var OLD_KEYS = ["jamkoi_reports_v2","jamkoi_seeded_v2","jamkoi_custom_areas_v1","jamkoi_flagged_v1","jamkoi_reports_v1","jamkoi_seeded_v1"];
+
+/* ============ STATE ============ */
+var configured = false;       // Supabase ঠিকমতো সেট করা আছে কি
+var configProblem = "";       // missing | badurl | badkey | secretkey | oldbrowser
+var reports = [];             // সার্ভার থেকে আসা রিপোর্ট (গত ৩ ঘণ্টা), নতুন আগে
+var proposals = [];           // অনুমোদিত নতুন এলাকা
+var proposalsLoaded = false;
+var todayCount = null;        // আজকের মোট রিপোর্ট (সার্ভার থেকে)
+var serverOffset = 0;         // সার্ভারের সময় − ফোনের সময় (ফোনের ঘড়ি ভুল হলেও ঠিক থাকার জন্য)
+var loadState = "idle";       // idle | loading | ok | failed
+var everLoaded = false;       // অন্তত একবার সফলভাবে ডেটা এসেছে
+var lastLoadAt = 0;
+var pollCount = 0;
+var currentGroupTab = "city";
+var currentFilter = "all";
+var protestFilter = "all";
+var defaultAreaId = "uttara";
+var selectedArea = null;
+var selectedLevel = null;
+var selectedCause = "jam";
+var submitting = false;
+var lastSubmitted = null;     // শেয়ার কার্ডের জন্য (মিনিট শুধু এখানেই থাকে, সার্ভারে যায় না)
+var deepLinkDone = false;
+var hlArea = null;            // ?area= দিয়ে এলে কার্ডটি কিছুক্ষণ হাইলাইট থাকে
+var hlTimer = null;
+var QUERY = {area: null, src: ""};
+var byArea = Object.create(null);
+var CONFIRMED = [];
+var MINE = [];
+var memDevice = "";
+var reportingOn = true, lastHash = null, pollFails = 0, pollTimer = null, curFavs = [], DIGEST = false, digestDone = false;
+var WIN_FAST = 45 * 60000, WIN_SLOW = 90 * 60000, TTL_FAST = 120, TTL_SLOW = 180;
+
+/* ============ SMALL HELPERS ============ */
+function $(id){ return document.getElementById(id); }
+function has(obj, key){ return Object.prototype.hasOwnProperty.call(obj, key); }
+function forEachNode(list, fn){ Array.prototype.forEach.call(list, fn); }
+
+function toBanglaDigits(input){
+  var map = {"0":"০","1":"১","2":"২","3":"৩","4":"৪","5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"};
+  return String(input).replace(/[0-9]/g, function(d){ return map[d]; });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+// সার্ভারের সময় অনুযায়ী "এখন"
+function now(){ return Date.now() + serverOffset; }
+
+// Postgres-এর সময় ("2026-11-20T06:07:09.123456+00:00") — Safari-তেও যেন ঠিক পড়ে
+function parseTs(s){
+  var m = /^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)(?:\.(\d+))?(Z|[+-]\d\d(?::?\d\d)?)?$/.exec(String(s));
+  if(!m) return NaN;
+  var ms = m[7] ? parseInt((m[7] + "00").slice(0, 3), 10) : 0;
+  var off = 0;
+  var tz = m[8];
+  if(tz && tz !== "Z"){
+    var sign = tz.charAt(0) === "-" ? -1 : 1;
+    var hh = parseInt(tz.slice(1, 3), 10);
+    var mm = tz.length > 3 ? parseInt(tz.slice(-2), 10) : 0;
+    off = sign * (hh * 60 + mm);
+  }
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6], ms) - off * 60000;
+}
+
+function minLabel(ts){
+  var m = Math.max(0, Math.floor((now() - ts) / 60000));
+  return m < 1 ? "এইমাত্র" : toBanglaDigits(m) + " মিনিট আগে";
+}
+function isStale(ts){ return (now() - ts) > FRESH_MS; }
+function oldLabel(ts){ return "পুরনো - " + minLabel(ts); }
+
+/* ============ LOCAL STORAGE (সবসময় try/catch) ============ */
+function lsGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
+function lsSet(key, val){ try{ localStorage.setItem(key, val); return true; }catch(e){ return false; } }
+function lsDel(key){ try{ localStorage.removeItem(key); }catch(e){} }
+function loadJSON(key, fallback){
+  var raw = lsGet(key);
+  if(!raw) return fallback;
+  try{ var v = JSON.parse(raw); return v == null ? fallback : v; }catch(e){ return fallback; }
+}
+function saveJSON(key, val){ lsSet(key, JSON.stringify(val)); }
+
+// ডিভাইস কোড: এলোমেলো, নাম/ফোন/লোকেশন নয়। শুধু rate limit ও নিজের রিপোর্ট কনফার্ম ঠেকাতে।
+function getDevice(){
+  var id = lsGet(DEVICE_KEY);
+  if(id && /^[A-Za-z0-9-]{16,64}$/.test(id)) return id;
+  if(memDevice) return memDevice;
+  var bytes = [], i;
+  try{
+    var arr = new Uint8Array(16);
+    (window.crypto || window.msCrypto).getRandomValues(arr);
+    for(i = 0; i < arr.length; i++) bytes.push(arr[i]);
+  }catch(e){
+    bytes = [];
+    for(i = 0; i < 16; i++) bytes.push(Math.floor(Math.random() * 256));
+  }
+  id = "d" + bytes.map(function(b){ return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+  if(!lsSet(DEVICE_KEY, id)) memDevice = id;
+  return id;
+}
+function resetDevice(){ lsDel(DEVICE_KEY); memDevice = ""; }
+
+/* ============ কনফিগ যাচাই ============ */
+function isSecretKey(key){
+  if(/^sb_secret_/i.test(key)) return true;
+  if(/^eyJ/.test(key)){
+    try{
+      var part = (key.split(".")[1] || "").replace(/-/g, "+").replace(/_/g, "/");
+      while(part.length % 4) part += "=";
+      var payload = JSON.parse(atob(part));
+      if(payload && payload.role && payload.role !== "anon") return true;   // service_role ইত্যাদি
+    }catch(e){}
+  }
+  return false;
+}
+
+function checkConfig(){
+  configured = false;
+  configProblem = "";
+  if(typeof fetch !== "function"){ configProblem = "oldbrowser"; return; }
+  if(!SB_URL || !SB_KEY){ configProblem = "missing"; return; }
+  var okUrl = /^https:\/\/[a-z0-9][a-z0-9.-]*$/i.test(SB_URL) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(SB_URL);
+  if(!okUrl){ configProblem = "badurl"; return; }
+  if(isSecretKey(SB_KEY)){ configProblem = "secretkey"; return; }
+  if(!/^sb_publishable_/.test(SB_KEY) && !/^eyJ/.test(SB_KEY)){ configProblem = "badkey"; return; }
+  configured = true;
+}
+
+/* ============ এলাকা ============ */
+function districtGroup(code){
+  for(var i = 0; i < DISTRICTS.length; i++){ if(DISTRICTS[i].code === code) return DISTRICTS[i].group; }
+  return "city";
+}
+function allAreas(){ return BUILTIN_AREAS.concat(proposals); }
+function findArea(id){
+  var list = allAreas();
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+function levelLabel(level, cause){
+  if((cause === "closed" || cause === "protest") && has(CLOSURE_LABELS, level)) return CLOSURE_LABELS[level];
+  return LEVELS[level].label;
+}
+// শেয়ার কার্ড শুধু জ্যাম/ফাঁকা রিপোর্টের জন্য — আন্দোলন, রাস্তা বন্ধ ইত্যাদির জন্য নয়
+function isShareable(rep){ return !!rep && (rep.color === "green" || rep.cause === "jam"); }
+
+/* ============ Supabase (সাধারণ fetch, কোনো লাইব্রেরি নয়) ============ */
+function sbHeaders(){
+  // Publishable key শুধু apikey হেডারে যায় (এটি JWT নয়, তাই Authorization-এ নয়)
+  var h = {"apikey": SB_KEY, "Content-Type": "application/json", "Accept": "application/json"};
+  if(/^eyJ/.test(SB_KEY)) h["Authorization"] = "Bearer " + SB_KEY;    // পুরনো (legacy) anon কী হলে
+  return h;
+}
+
+function sbFetch(path, opts){
+  opts = opts || {};
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, opts.timeout || 12000) : null;
+  var init = {method: opts.method || "GET", headers: sbHeaders()};
+  if(opts.body !== undefined) init.body = JSON.stringify(opts.body);
+  if(ctrl) init.signal = ctrl.signal;
+  return fetch(SB_URL + path, init).then(function(res){
+    if(timer) clearTimeout(timer);
+    return res.text().then(function(txt){
+      var data = null;
+      if(txt){ try{ data = JSON.parse(txt); }catch(e){ data = null; } }
+      if(!res.ok){
+        var err = new Error((data && (data.message || data.error || data.msg)) || ("HTTP " + res.status));
+        err.status = res.status;
+        err.code = data && data.code;
+        throw err;
+      }
+      return data;
+    });
+  }, function(){
+    if(timer) clearTimeout(timer);
+    var err = new Error("network");
+    err.network = true;
+    throw err;
+  });
+}
+function rpc(name, args, timeout){
+  return sbFetch("/rest/v1/rpc/" + name, {method: "POST", body: args || {}, timeout: timeout});
+}
+
+var ERR_TEXT = {
+  rate_limited: "এই এলাকায় ১০ মিনিটে একটি রিপোর্ট দেওয়া যায়। একটু পরে আবার চেষ্টা করুন।",
+  bad_area: "এই এলাকাটি এখনো চালু হয়নি।",
+  bad_device: "ডিভাইস কোড ঠিক নেই। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।",
+  not_found: "রিপোর্টটি আর নেই।",
+  too_old: "রিপোর্টটি অনেক পুরনো — আর কনফার্ম করা যাবে না।",
+  own_report: "নিজের রিপোর্ট নিজে কনফার্ম করা যায় না।",
+  already_confirmed: "আপনি আগেই কনফার্ম করেছেন।",
+  too_many: "২৪ ঘণ্টায় সর্বোচ্চ ৩টি এলাকা প্রস্তাব করা যায়।",
+  bad_name: "এলাকার নাম ঠিক নেই — শুধু বাংলা/ইংরেজি অক্ষর, ২ থেকে ৩০টি।",
+  bad_district: "জেলা বাছাই ঠিক নেই।",
+  burst_limit: "১৫ মিনিটে সর্বোচ্চ ৩টি রিপোর্ট দেওয়া যায়। একটু পরে চেষ্টা করুন।",
+  daily_limit: "আজকের সীমা শেষ। ২৪ ঘণ্টায় সর্বোচ্চ ১০টি।",
+  already_voted: "এই এলাকায় আপনি আগেই সাড়া দিয়েছেন।",
+  reporting_disabled: "রিপোর্ট নেওয়া সাময়িকভাবে বন্ধ আছে।",
+  bad_report: "রিপোর্ট ঠিক নেই।"
+};
+function errText(err){
+  if(err && err.network) return "ইন্টারনেট সংযোগ নেই। আবার চেষ্টা করুন।";
+  var m = err && err.message;
+  if(m && has(ERR_TEXT, m)) return ERR_TEXT[m];
+  if(err && (err.status === 401 || err.status === 403)) return "সার্ভার অনুমতি দিচ্ছে না — Supabase Key/সেটআপ দেখুন।";
+  if(err && err.status === 404) return "সেটআপ অসম্পূর্ণ — Supabase-এ SQL চালানো হয়েছে কি?";
+  return "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।";
+}
+
+/* ============ ডেটা আনা ============ */
+function normalizeReport(r){
+  if(!r || typeof r !== "object") return null;
+  var ts = parseTs(r.created_at);
+  if(isNaN(ts)) return null;
+  var color = String(r.color);
+  if(!has(LEVELS, color)) return null;
+  var cause = r.cause == null ? null : String(r.cause);
+  if(cause !== null && !has(CAUSES, cause)) return null;
+  var alt = r.alt != null ? String(r.alt) : (r.alternative_route == null ? null : String(r.alternative_route));
+  if(alt !== null && !has(ALT_ROUTES, alt)) alt = null;
+  var area = String(r.area);
+  return {
+    id: area + "@" + String(r.created_at),          // সার্ভারের ভেতরের id আসে না
+    area: area,
+    color: color,
+    cause: cause,
+    alt: alt,
+    confirm: Math.max(0, parseInt(r.confirm_count, 10) || 0),
+    badge: (r.badge === "high" || r.badge === "verified") ? r.badge : "unverified",
+    ts: ts
+  };
+}
+
+function loadReports(){
+  return rpc("recent_reports", lastHash ? {p_hash: lastHash} : {}).then(function(data){
+    if(!data || typeof data !== "object") throw new Error("bad_response");
+    var serverNow = parseTs(data.now);
+    if(!isNaN(serverNow)) serverOffset = serverNow - Date.now();
+    if(data.unchanged === true && everLoaded) return;          // কিছু বদলায়নি
+    if(!Array.isArray(data.reports)) throw new Error("bad_response");
+    var list = [];
+    data.reports.forEach(function(r){ var n = normalizeReport(r); if(n) list.push(n); });
+    list.sort(function(a, b){ return b.ts - a.ts; });
+    reports = list;
+    lastHash = typeof data.hash === "string" ? data.hash : null;
+    reportingOn = data.reporting !== false;
+    var t = typeof data.today === "number" ? data.today : parseInt(data.today, 10);
+    todayCount = isNaN(t) ? list.length : t;
+  });
+}
+
+function loadProposals(){
+  return sbFetch("/rest/v1/area_proposals?select=id,name,district,approved_at&order=id.asc&limit=300").then(function(rows){
+    var list = [];
+    (Array.isArray(rows) ? rows : []).forEach(function(p){
+      var id = parseInt(p && p.id, 10);
+      var name = (p && typeof p.name === "string") ? p.name : "";
+      if(!id || id < 1 || !name) return;
+      list.push({id: "p" + id, name: name, group: districtGroup(p.district), isProposal: true, approvedAt: parseTs(p.approved_at)});
+    });
+    proposals = list;
+    proposalsLoaded = true;
+  });
+}
+
+function loadAll(manual){
+  if(!configured) return Promise.resolve();
+  if(loadState === "loading") return Promise.resolve();
+  loadState = "loading";
+  if(manual) renderBanner();
+  var withProposals = !proposalsLoaded || (pollCount % 5 === 0);
+  pollCount++;
+  var p1 = loadReports();
+  var p2 = withProposals ? loadProposals().then(null, function(){ /* পুরনো তালিকাই থাকুক */ }) : Promise.resolve();
+  return Promise.all([p1, p2]).then(function(){
+    loadState = "ok";
+    everLoaded = true;
+    lastLoadAt = Date.now();
+  }, function(){
+    loadState = "failed";
+  }).then(function(){
+    renderAll();
+    handleDeepLink();
+    jkAfterLoad();
+  });
+}
+
+function schedulePoll(){
+  clearTimeout(pollTimer);
+  if(pollFails >= 6) return;                         // ৬ বার টানা ব্যর্থ হলে থামি; ট্যাব ফিরলে/অনলাইনে/"আবার চেষ্টা"-য় চালু
+  var d = Math.min(POLL_MAX, POLL_MS * Math.pow(2, pollFails));
+  pollTimer = setTimeout(function(){
+    if(document.hidden){ schedulePoll(); return; }   // ট্যাব লুকানো থাকলে ডেটা আনি না
+    loadAll(false).then(function(){
+      pollFails = loadState === "failed" ? pollFails + 1 : 0;
+      schedulePoll();
+    });
+  }, d);
+}
+function startPolling(){
+  schedulePoll();
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && Date.now() - lastLoadAt > 30000){
+      pollFails = 0;
+      loadAll(false).then(schedulePoll);
+    }
+  });
+}
+
+/* ============ rate limit (ফোনে আগাম সতর্কতা; আসল নিয়ম সার্ভারে) ============ */
+function loadLast(){
+  var o = loadJSON(LAST_KEY, {});
+  if(!o || typeof o !== "object" || Array.isArray(o)) o = {};
+  var t = Date.now(), clean = {}, k;
+  for(k in o){ if(has(o, k) && typeof o[k] === "number" && t - o[k] < RATE_LIMIT_MS) clean[k] = o[k]; }
+  return clean;
+}
+function markReported(areaId, ts){
+  var o = loadLast();
+  o[areaId] = ts || Date.now();
+  saveJSON(LAST_KEY, o);
+}
+function rateRemaining(areaId){
+  var o = loadLast();
+  if(!has(o, areaId)) return 0;
+  return Math.max(0, RATE_LIMIT_MS - (Date.now() - o[areaId]));
+}
+
+function rememberId(key, list, id, max){
+  if(list.indexOf(id) === -1) list.push(id);
+  while(list.length > max) list.shift();
+  saveJSON(key, list);
+}
+
+/* ============ RENDER: ঘড়ি ============ */
+function renderClock(){
+  var d = new Date();
+  var h = d.getHours(), m = d.getMinutes();
+  var ampm = h >= 12 ? "PM" : "AM";
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  var mm = (m < 10 ? "0" : "") + m;
+  $("clockEl").innerHTML = '<span class="ampm">' + ampm + '</span>' + toBanglaDigits(h12) + ":" + toBanglaDigits(mm);
+}
+
+function closestBy(el, cls){
+  while(el && el !== document){
+    if(el.classList && el.classList.contains(cls)) return el;
+    el = el.parentNode;
+  }
+  return null;
+}
+
+/* ============ ডেটা থেকে এলাকার অবস্থা ============ */
+function indexReports(){
+  byArea = Object.create(null);
+  for(var i = 0; i < reports.length; i++){
+    var r = reports[i];
+    (byArea[r.area] || (byArea[r.area] = [])).push(r);     // reports আগে থেকেই নতুন-আগে সাজানো
+  }
+}
+
+function isFast(c){ return c == null || c === "jam" || c === "accident"; }
+
+// kind: none | fresh (যাচাইকৃত, ৪৫/৯০ মিনিটের ভেতর) | tentative (মাত্র ১ জনের সমর্থন — "যাচাই হয়নি") | stale (পুরনো) | loading | unknown | unconfigured
+// রঙ ঠিক হয় ওজন দিয়ে: প্রতিটি রিপোর্ট = ১ + কনফার্ম সংখ্যা। শেষ রিপোর্টই জেতে — এমন নয়।
+function areaState(area){
+  if(!everLoaded){
+    return {area: area, kind: !configured ? "unconfigured" : (loadState === "failed" ? "unknown" : "loading")};
+  }
+  var list = byArea[area.id];
+  if(!list || !list.length) return {area: area, kind: "none"};
+  var t = now(), fresh = [], i, r, cz;
+  for(i = 0; i < list.length; i++){
+    r = list[i];
+    if(t - r.ts <= (isFast(r.cause) ? WIN_FAST : WIN_SLOW)) fresh.push(r);
+  }
+  var use = fresh.length ? fresh : list;
+  var w = {green: 0, yellow: 0, red: 0}, order = ["green", "yellow", "red"], win = null;
+  for(i = 0; i < use.length; i++) w[use[i].color] += use[i].confirm + 1;
+  for(i = 0; i < 3; i++){ if(w[order[i]] > 0 && (win === null || w[order[i]] >= w[win])) win = order[i]; }   // সমান হলে বেশি গুরুতর রঙ
+  var cw = {}, best = null, bestW = -1, rep = null, alt = null, cn = 0;
+  for(i = 0; i < use.length; i++){
+    r = use[i];
+    if(r.color !== win) continue;
+    cn++;
+    cz = r.cause || "jam";
+    cw[cz] = (cw[cz] || 0) + r.confirm + 1;
+    if(!alt && r.alt) alt = r.alt;
+  }
+  for(cz in cw){ if(has(cw, cz) && (cw[cz] > bestW || (cw[cz] === bestW && cz !== "jam"))){ best = cz; bestW = cw[cz]; } }
+  for(i = 0; i < use.length; i++){
+    r = use[i];
+    if(r.color === win && (r.cause || "jam") === best){ rep = r; break; }
+  }
+  var S = w[win], ttl = isFast(best) ? TTL_FAST : TTL_SLOW;
+  var mins = Math.max(0, Math.floor((t - rep.ts) / 60000));
+  return {
+    area: area,
+    kind: !fresh.length ? "stale" : (S < 2 ? "tentative" : "fresh"),
+    level: win,
+    cause: best,
+    alt: alt,
+    ts: rep.ts,
+    count: cn,
+    seen: S,                                           // "✔ X জন দেখেছেন"
+    badge: S >= 6 ? "high" : (S >= 3 ? "verified" : "unverified"),
+    mins: mins,
+    ttl: ttl,
+    left: Math.max(0, ttl - mins)
+  };
+}
+
+/* ============ RENDER: ব্যানার ============ */
+var BANNER_TEXT = {
+  missing: "⚙️ রিপোর্ট ডেটাবেস এখনো সংযুক্ত নয় (সাইটের মালিকের সেটআপ বাকি)। এখন রিপোর্ট নেওয়া ও দেখানো বন্ধ।",
+  badurl: "⚠️ SUPABASE_URL ঠিক নেই — https://xxxx.supabase.co এই ধরনের হতে হবে।",
+  badkey: "⚠️ SUPABASE_KEY ঠিক নেই — sb_publishable_ দিয়ে শুরু হওয়া Publishable key বসান।",
+  secretkey: "⛔ এটি সিক্রেট কী! ব্রাউজারে কখনো ব্যবহার করা যাবে না — এখনই Publishable key বসান।",
+  oldbrowser: "আপনার ব্রাউজার খুব পুরনো। Chrome আপডেট করে আবার খুলুন।"
+};
+
+function renderBanner(){
+  var el = $("netBanner");
+  if(!configured){
+    el.className = "net-banner bad";
+    el.innerHTML = '<span>' + escapeHtml(BANNER_TEXT[configProblem] || BANNER_TEXT.missing) + '</span>';
+    el.hidden = false;
+    return;
+  }
+  if(loadState === "failed"){
+    var bad = !everLoaded;
+    el.className = "net-banner" + (bad ? " bad" : "");
+    el.innerHTML = '<span>' + (everLoaded
+      ? "সংযোগে সমস্যা — সর্বশেষ পাওয়া তথ্য দেখাচ্ছে (পুরনো হতে পারে)।"
+      : "রিপোর্ট আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।") + '</span><button type="button" data-retry="1">আবার চেষ্টা</button>';
+    el.hidden = false;
+    return;
+  }
+  el.hidden = true;
+}
+
+/* ============ RENDER: হেডার স্ট্যাটস ============ */
+function renderStats(){
+  var greenCount = 0, redCount = 0;
+  if(everLoaded){
+    allAreas().forEach(function(a){
+      var s = areaState(a);
+      if(s.kind !== "fresh") return;
+      if(s.level === "green") greenCount++;
+      else if(s.level === "red") redCount++;
+    });
+  }
+  $("statTotal").textContent = todayCount == null ? "—" : toBanglaDigits(todayCount);
+  $("statGreen").textContent = everLoaded ? toBanglaDigits(greenCount) : "—";
+  $("statRed").textContent = everLoaded ? toBanglaDigits(redCount) : "—";
+}
+
+/* ============ RENDER: ট্যাব ============ */
+function renderTabs(){
+  $("tabsRow").innerHTML = GROUPS.map(function(g){
+    var count = allAreas().filter(function(a){ return a.group === g.id; }).length;
+    var cls = "tab-btn" + (g.id === currentGroupTab ? " active" : "");
+    return '<button type="button" class="' + cls + '" data-group="' + g.id + '">' + escapeHtml(g.label) + ' <span class="cnt">(' + toBanglaDigits(count) + ')</span></button>';
+  }).join("");
+}
+
+/* ============ RENDER: এলাকার কার্ড ============ */
+var NONE_MSG = {
+  none: "তথ্য নেই - আপনিই প্রথম রিপোর্ট দিন",
+  loading: "লোড হচ্ছে…",
+  unknown: "ডেটা আনা যায়নি",
+  unconfigured: "ডেটাবেস সংযুক্ত নয়"
+};
+
+var BADGE_TXT = {unverified: "⚪ অযাচাইকৃত", verified: "✓ যাচাইকৃত", high: "✓✓ অত্যন্ত যাচাইকৃত"};
+function isGrey(s){ return s.kind !== "fresh" && s.kind !== "stale" && s.kind !== "tentative"; }
+
+function cardHtml(s){
+  var a = s.area;
+  var isNew = a.isProposal && !isNaN(a.approvedAt) && (now() - a.approvedAt) < NEW_BADGE_WINDOW_MS;
+  var isFav = curFavs.indexOf(a.id) !== -1;
+  var top = '<div class="card-top"><div class="card-name">' + escapeHtml(a.name) + '</div>' +
+            (isNew ? '<span class="new-badge">নতুন</span>' : '') +
+            '<button type="button" class="fav" data-fav="' + escapeHtml(a.id) + '" aria-label="প্রিয় এলাকা">' + (isFav ? "★" : "☆") + '</button></div>';
+  var idAttr = escapeHtml(a.id);
+
+  // তথ্য নেই / লোড হচ্ছে / আনা যায়নি → ধূসর কার্ড
+  if(isGrey(s)){
+    var foot0 = s.kind === "none" ? '<div class="card-updated">' + toBanglaDigits(0) + ' টি রিপোর্ট</div>' : '';
+    return '<div class="card lv-none' + (a.id === hlArea ? ' hl' : '') + '" data-area="' + idAttr + '">' + top +
+           '<div class="none-msg">' + NONE_MSG[s.kind] + '</div>' + foot0 + '</div>';
+  }
+
+  var tent = s.kind === "tentative";
+  var causeHtml = (s.cause && s.cause !== "jam")
+    ? '<div class="card-cause">' + CAUSES[s.cause].icon + ' ' + escapeHtml(CAUSES[s.cause].label) + '</div>' : '';
+  var staleHtml = s.kind === "stale" ? '<div class="stale-chip">' + oldLabel(s.ts) + '</div>' : '';
+  var vHtml = tent ? '<div class="vchip u">⚠ যাচাই হয়নি</div>'
+            : (s.kind === "fresh" ? '<div class="vchip ' + s.badge + '">' + BADGE_TXT[s.badge] + '</div>' : '');
+  var altHtml = (s.kind === "fresh" && s.alt) ? '<div class="card-alt">↪ ' + escapeHtml(ALT_ROUTES[s.alt]) + '</div>' : '';
+  var leftHtml = s.kind === "stale" ? '' :
+    '<div class="leftbar"><i style="width:' + Math.max(0, Math.min(100, Math.round(s.left / s.ttl * 100))) + '%"></i></div>' +
+    '<div class="left-t">আর ' + toBanglaDigits(s.left) + ' মিনিট</div>';
+  var e999 = (s.cause === "accident" || s.cause === "closed") ? '<div class="e999">জরুরি প্রয়োজনে ৯৯৯-এ কল করুন</div>' : '';
+  var foot = '<div class="card-updated">✔ ' + toBanglaDigits(s.seen) + ' জন দেখেছেন · ' + minLabel(s.ts) + '</div>';
+
+  return '<div class="card lv-' + s.level + (s.kind === "stale" ? ' stale' : '') + (tent ? ' tent' : '') + (a.id === hlArea ? ' hl' : '') + '" data-area="' + idAttr + '">' + top +
+         '<div class="level-badge"><span class="ball"></span>' + escapeHtml(levelLabel(s.level, s.cause)) + '</div>' +
+         causeHtml + vHtml + staleHtml + altHtml + e999 + foot + leftHtml + '</div>';
+}
+
+function renderGrid(){
+  var grid = $("areaGrid");
+  curFavs = favs();
+  var states = allAreas().filter(function(a){ return a.group === currentGroupTab; }).map(areaState);
+
+  var filtered = states.filter(function(s){
+    if(currentFilter === "all") return true;
+    if(isGrey(s)) return true;                                       // ধূসর কার্ড ফিল্টারে কখনো লুকাই না
+    if(currentFilter === "green") return s.level === "green";
+    if(currentFilter === "jam") return s.level === "yellow" || s.level === "red";
+    return true;
+  });
+
+  $("areaCountLabel").textContent = toBanglaDigits(filtered.length) + " এলাকা";
+
+  if(filtered.length === 0){
+    grid.innerHTML = '<div class="empty-msg">এই অবস্থার কোনো রিপোর্ট এখন নেই</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(cardHtml).join("");
+}
+
+/* ============ কনফার্ম বাটন (এলাকা-ভিত্তিক) ============ */
+function confirmHtml(r){
+  var cnt = r.confirm > 0 ? " (" + toBanglaDigits(r.confirm) + ")" : "";
+  var a = escapeHtml(r.area);
+  var h = '<div class="vline">' + BADGE_TXT[r.badge || "unverified"] + ' · ✔ ' + toBanglaDigits(r.confirm + 1) + ' জন দেখেছেন</div>';
+  if(voted("c", r.area)){
+    h += '<button type="button" class="confirm-btn done" disabled>✔ কনফার্ম করেছেন' + cnt + '</button>';
+  } else {
+    h += '<button type="button" class="confirm-btn" data-cf-area="' + a + '" data-cf-color="' + escapeHtml(r.color) + '" data-cf-cause="' + escapeHtml(r.cause || "") + '">👍 আমিও দেখেছি' + cnt + '</button>';
+  }
+  if((r.cause === "closed" || r.cause === "protest") && !voted("d", r.area)){
+    h += '<button type="button" class="confirm-btn dsp" data-dp-area="' + a + '">✅ রাস্তা খুলে গেছে</button>';
+  }
+  if(r.cause === "accident" || r.cause === "closed"){
+    h += '<div class="e999">জরুরি প্রয়োজনে ৯৯৯-এ কল করুন</div>';
+  }
+  return h;
+}
+
+/* ============ RENDER: আন্দোলন / রাস্তা বন্ধ / দুর্ঘটনা ============ */
+function renderProtestSection(){
+  var list = $("protestList");
+  if(!configured){
+    list.innerHTML = '<div class="protest-empty neutral">ডেটাবেস সংযুক্ত নয়।</div>';
+    return;
+  }
+  if(!everLoaded){
+    list.innerHTML = '<div class="protest-empty neutral">' + (loadState === "failed" ? "রিপোর্ট আনা যায়নি।" : "লোড হচ্ছে…") + '</div>';
+    return;
+  }
+  var cutoff = now() - PROTEST_WINDOW_MS;
+  var rel = reports.filter(function(r){
+    if(r.ts < cutoff) return false;
+    if(r.cause !== "protest" && r.cause !== "closed" && r.cause !== "accident") return false;
+    if(protestFilter !== "all" && r.cause !== protestFilter) return false;
+    if((r.cause === "protest" || r.cause === "closed") && !closureOk(r.area, r.cause)) return false;   // কমপক্ষে ২ জনের সমর্থন লাগে
+    return !!findArea(r.area);
+  });
+
+  if(rel.length === 0){
+    list.innerHTML = '<div class="protest-empty neutral">গত ২ ঘণ্টায় এ ধরনের কোনো রিপোর্ট আসেনি। রিপোর্ট না থাকা মানে রাস্তা খোলা বা নিরাপদ — এমন নয়; যাত্রার আগে যাচাই করুন।</div>';
+    return;
+  }
+
+  list.innerHTML = rel.map(function(r){
+    var area = findArea(r.area);
+    var c = CAUSES[r.cause];
+    var old = isStale(r.ts);
+    var roadLine = '<div class="pi-road">অবস্থাঃ ' + escapeHtml(levelLabel(r.color, r.cause)) + '</div>';
+    var altLine = r.alt ? '<div class="pi-alt">↪ ' + escapeHtml(ALT_ROUTES[r.alt]) + '</div>' : '';
+    return (
+      '<div class="protest-item' + (old ? ' old' : '') + '">' +
+        '<div class="pi-top"><span class="pi-area">' + escapeHtml(area.name) + '</span><span class="pi-time">' + (old ? oldLabel(r.ts) : minLabel(r.ts)) + '</span></div>' +
+        '<div class="pi-cause">' + c.icon + ' ' + escapeHtml(c.label) + '</div>' +
+        roadLine + altLine + confirmHtml(r) +
+      '</div>'
+    );
+  }).join("");
+}
+
+/* ============ RENDER: লাইভ ফিড ============ */
+function renderFeed(){
+  var list = $("feedList");
+  if(!configured){
+    list.innerHTML = '<div class="empty-msg" style="padding:16px 4px;">ডেটাবেস সংযুক্ত নয়</div>';
+    return;
+  }
+  if(!everLoaded){
+    list.innerHTML = '<div class="empty-msg" style="padding:16px 4px;">' + (loadState === "failed" ? "রিপোর্ট আনা যায়নি" : "লোড হচ্ছে…") + '</div>';
+    return;
+  }
+  var items = reports.filter(function(r){ return !!findArea(r.area); }).slice(0, 10);
+  if(items.length === 0){
+    list.innerHTML = '<div class="empty-msg" style="padding:16px 4px;">এখনো কোনো রিপোর্ট আসেনি — আপনিই প্রথম রিপোর্ট দিন 📍</div>';
+    return;
+  }
+  list.innerHTML = items.map(function(r){
+    var area = findArea(r.area);
+    var old = isStale(r.ts);
+    var causeTxt = (r.cause && r.cause !== "jam") ? ' · ' + CAUSES[r.cause].icon + ' ' + escapeHtml(CAUSES[r.cause].label) : '';
+    return (
+      '<div class="feed-item' + (old ? ' old' : '') + '">' +
+        '<div class="feed-row">' +
+          '<span class="feed-ball ' + r.color + '"></span>' +
+          '<div class="feed-text"><b>' + escapeHtml(area.name) + '</b> — ' + escapeHtml(levelLabel(r.color, r.cause)) + causeTxt + '</div>' +
+          '<div class="feed-time">' + (old ? oldLabel(r.ts) : minLabel(r.ts)) + '</div>' +
+        '</div>' +
+        (r.alt ? '<div class="fi-alt">↪ ' + escapeHtml(ALT_ROUTES[r.alt]) + '</div>' : '') +
+        '<div class="fi-act">' + confirmHtml(r) + '</div>' +
+      '</div>'
+    );
+  }).join("");
+}
+
+function renderAll(){
+  indexReports();
+  renderBanner();
+  renderStats();
+  renderTabs();
+  renderGrid();
+  renderProtestSection();
+  renderFeed();
+  renderTop();
+  renderFavs();
+  renderRain();
+  renderMap();
+  renderSearch();
+}
+
+/* ============ TOAST ============ */
+var toastTimer = null;
+function showToast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* ============ REPORT SHEET ============ */
+var reportOverlay = $("reportOverlay");
+var areaSelect = $("areaSelect");
+var causeSelect = $("causeSelect");
+var altRouteSelect = $("altRouteSelect");
+var minuteSlider = $("minuteSlider");
+var minuteNum = $("minuteNum");
+var submitBtn = $("submitReportBtn");
+var levelBtns = reportOverlay.querySelectorAll(".lv-opt");
+
+function fillAreaSelect(prefer){
+  var byGroup = {city: [], entry: [], highway: []};
+  allAreas().forEach(function(a){ (byGroup[a.group] || byGroup.city).push(a); });
+  var html = "";
+  GROUPS.forEach(function(g){
+    if(byGroup[g.id].length === 0) return;
+    html += '<optgroup label="' + escapeHtml(g.label) + '">' + byGroup[g.id].map(function(a){
+      return '<option value="' + escapeHtml(a.id) + '">' + escapeHtml(a.name) + '</option>';
+    }).join("") + '</optgroup>';
+  });
+  areaSelect.innerHTML = html;
+  if(prefer) areaSelect.value = prefer;
+  if(!areaSelect.value) areaSelect.selectedIndex = 0;
+}
+
+function fillCauseSelect(){
+  causeSelect.innerHTML = CAUSE_ORDER.map(function(key){
+    var c = CAUSES[key];
+    return '<option value="' + key + '">' + c.icon + ' ' + escapeHtml(c.label) + '</option>';
+  }).join("");
+  causeSelect.value = "jam";
+}
+
+// বিকল্প রাস্তা: মুক্ত-লেখা নয়, শুধু তালিকা (picker)
+function fillAltSelect(){
+  altRouteSelect.innerHTML = '<option value="">— জানি না / নেই —</option>' + ALT_ORDER.map(function(k){
+    return '<option value="' + k + '">' + escapeHtml(ALT_ROUTES[k]) + '</option>';
+  }).join("");
+}
+
+function updateRateNote(){
+  var note = $("rlNote");
+  if(!configured){
+    note.textContent = "ডেটাবেস সংযুক্ত নয় — এখন রিপোর্ট জমা নেওয়া যাচ্ছে না।";
+    note.hidden = false;
+    return;
+  }
+  if(!reportingOn){
+    note.textContent = "রিপোর্ট নেওয়া সাময়িকভাবে বন্ধ আছে।";
+    note.hidden = false;
+    return;
+  }
+  var rem = selectedArea ? rateRemaining(selectedArea) : 0;
+  if(rem > 0){
+    note.textContent = "এই এলাকায় আপনি এইমাত্র রিপোর্ট দিয়েছেন। ১ এলাকায় ১০ মিনিটে ১টি রিপোর্ট — আরও " + toBanglaDigits(Math.ceil(rem / 60000)) + " মিনিট অপেক্ষা করুন।";
+    note.hidden = false;
+  } else {
+    note.hidden = true;
+  }
+}
+
+function updateSubmitState(){
+  var limited = selectedArea ? rateRemaining(selectedArea) > 0 : false;
+  submitBtn.disabled = !(configured && reportingOn && selectedLevel && selectedArea && !submitting && !limited);
+}
+
+// ধরন বদলালে: লেবেল, "ফাঁকা" বাটন, মিনিট ও বিকল্প রাস্তার ঘর ঠিক করি
+function applyCategory(){
+  var isJam = selectedCause === "jam";
+  var closure = selectedCause === "closed" || selectedCause === "protest";
+  $("levelLabel").textContent = closure ? "রাস্তার অবস্থা" : "জ্যামের মাত্রা";
+  forEachNode(levelBtns, function(btn){
+    var lv = btn.getAttribute("data-lv");
+    var lbl = btn.querySelector(".lbl");
+    lbl.textContent = (closure && has(CLOSURE_LABELS, lv)) ? CLOSURE_LABELS[lv] : LEVELS[lv].label;
+    if(lv === "green") btn.disabled = !isJam;                 // "ফাঁকা" শুধু জ্যাম-ধরনে
+  });
+  if(!isJam && selectedLevel === "green"){
+    selectedLevel = null;
+    forEachNode(levelBtns, function(b){ b.classList.remove("sel"); });
+  }
+  var nonGreen = selectedLevel === "yellow" || selectedLevel === "red";
+  $("minuteWrap").hidden = !(isJam && nonGreen);
+  $("altWrap").hidden = !nonGreen;
+  if(!nonGreen) altRouteSelect.value = "";
+  updateRateNote();
+  updateSubmitState();
+}
+
+function setMinutes(v){
+  v = Math.max(1, Math.min(120, v));
+  minuteSlider.value = v;
+  minuteNum.textContent = toBanglaDigits(v);
+}
+
+function openReportSheet(areaId){
+  fillAreaSelect(areaId || defaultAreaId);
+  selectedArea = areaSelect.value;
+  selectedLevel = null;
+  selectedCause = "jam";
+  causeSelect.value = "jam";
+  altRouteSelect.value = "";
+  setMinutes(15);
+  forEachNode(levelBtns, function(b){ b.classList.remove("sel"); });
+  applyCategory();
+  reportOverlay.classList.add("show");
+}
+function closeReportSheet(){ reportOverlay.classList.remove("show"); }
+
+function submitReport(){
+  if(submitting || !configured || !selectedLevel || !selectedArea) return;
+  if(rateRemaining(selectedArea) > 0){ updateRateNote(); updateSubmitState(); return; }
+
+  var area = selectedArea;
+  var color = selectedLevel;
+  var cause = color === "green" ? null : selectedCause;
+  var alt = (color === "green" || !altRouteSelect.value) ? null : altRouteSelect.value;
+  if(alt && !has(ALT_ROUTES, alt)) alt = null;
+  var minutes = (cause === "jam") ? (parseInt(minuteSlider.value, 10) || 0) : 0;
+
+  submitting = true;
+  submitBtn.textContent = "পাঠানো হচ্ছে…";
+  updateSubmitState();
+
+  rpc("submit_report", {p_area: area, p_color: color, p_cause: cause, p_alt: alt, p_device: getDevice()}).then(function(created){
+    var cts = parseTs(created);
+    var rid = area + "@" + String(created);
+    markReported(area);
+    lastHash = null;
+    // সঙ্গে সঙ্গে স্ক্রিনে দেখাই (এরপর সার্ভারের ডেটা এসে মিলিয়ে নেয়)
+    reports.unshift({id: rid, area: area, color: color, cause: cause, alt: alt, confirm: 0, badge: "unverified", ts: isNaN(cts) ? now() : cts});
+    todayCount = (todayCount == null ? 0 : todayCount) + 1;
+    lastSubmitted = {areaId: area, color: color, cause: cause, minutes: minutes};
+    renderAll();
+    closeReportSheet();
+    if(isShareable(lastSubmitted)){
+      showToast("রিপোর্ট জমা হয়েছে! ধন্যবাদ 🙏");
+      setTimeout(openShareSheet, 350);
+    } else {
+      showToast("রিপোর্ট জমা হয়েছে! ধন্যবাদ 🙏 (এই ধরনের রিপোর্টের শেয়ার কার্ড বন্ধ)");
+    }
+    setTimeout(function(){ loadAll(false); }, 1500);
+  }, function(err){
+    if(err && err.message === "rate_limited") markReported(area, Date.now() - 5 * 60 * 1000);
+    if(err && err.message === "bad_device") resetDevice();
+    showToast(errText(err));
+  }).then(function(){
+    submitting = false;
+    submitBtn.textContent = "রিপোর্ট জমা দিন 🚀";
+    updateRateNote();
+    updateSubmitState();
+  });
+}
+
+/* ============ কনফার্ম ("আমিও দেখেছি") ও "রাস্তা খুলে গেছে" ============ */
+function confirmReport(area, color, cause, btn){
+  if(!configured || voted("c", area)) return;
+  btn.disabled = true;
+  rpc("confirm_report", {p_area: area, p_color: color, p_cause: cause || null, p_device: getDevice()}).then(function(){
+    setVote("c", area);
+    lastHash = null;
+    for(var i = 0; i < reports.length; i++){
+      var r = reports[i];
+      if(r.area === area && r.color === color && (r.cause || "jam") === (cause || "jam")){ r.confirm++; break; }
+    }
+    showToast("ধন্যবাদ! কনফার্ম হয়েছে ✅");
+    setTimeout(function(){ loadAll(false); }, 1200);
+  }, function(err){
+    var m = err && err.message;
+    if(m === "already_voted" || m === "own_report") setVote("c", area);
+    if(m === "bad_device") resetDevice();
+    showToast(errText(err));
+  }).then(function(){
+    renderAll();                                      // কনফার্মের পরেই গ্রিড/ফিড নতুন করে আঁকি
+  });
+}
+function disputeReport(area, btn){
+  if(!configured || voted("d", area)) return;
+  btn.disabled = true;
+  rpc("dispute_report", {p_area: area, p_device: getDevice()}).then(function(){
+    setVote("d", area);
+    lastHash = null;
+    showToast("ধন্যবাদ! আপনার তথ্য যোগ হয়েছে ✅");
+    setTimeout(function(){ loadAll(false); }, 1200);
+  }, function(err){
+    var m = err && err.message;
+    if(m === "already_voted") setVote("d", area);
+    if(m === "bad_device") resetDevice();
+    showToast(errText(err));
+  }).then(function(){
+    renderAll();
+  });
+}
+function onConfirmClick(e){
+  var btn = closestBy(e.target, "confirm-btn");
+  if(!btn || btn.disabled || btn.classList.contains("done")) return;
+  var da = btn.getAttribute("data-dp-area");
+  if(da){ disputeReport(da, btn); return; }
+  var ca = btn.getAttribute("data-cf-area");
+  if(ca) confirmReport(ca, btn.getAttribute("data-cf-color"), btn.getAttribute("data-cf-cause"), btn);
+}
+
+/* ============ নতুন এলাকা প্রস্তাব (অনুমোদনের আগে পাবলিক নয়) ============ */
+var addAreaOverlay = $("addAreaOverlay");
+var newAreaName = $("newAreaName");
+var newAreaDistrict = $("newAreaDistrict");
+var proposing = false;
+
+function fillDistrictSelect(){
+  newAreaDistrict.innerHTML = DISTRICTS.map(function(d){
+    return '<option value="' + d.code + '">' + escapeHtml(d.name) + '</option>';
+  }).join("");
+  newAreaDistrict.value = "dhaka";
+}
+
+function submitProposal(){
+  if(proposing) return;
+  if(!configured){ showToast("ডেটাবেস সংযুক্ত নয় — এখন প্রস্তাব পাঠানো যাচ্ছে না।"); return; }
+  var name = newAreaName.value.replace(/\s+/g, " ").replace(/^ | $/g, "");
+  if(name.length < 2 || name.length > 30 || !/^[ঀ-৥‌‍A-Za-z][ঀ-৥‌‍A-Za-z -]*$/.test(name)){
+    showToast(ERR_TEXT.bad_name);
+    return;
+  }
+  proposing = true;
+  var btn = $("submitAreaBtn");
+  btn.disabled = true;
+  rpc("propose_area", {p_name: name, p_district: newAreaDistrict.value, p_device: getDevice()}).then(function(){
+    addAreaOverlay.classList.remove("show");
+    showToast("প্রস্তাব জমা হয়েছে ✅ অ্যাডমিন অনুমোদন করলে সবার জন্য দেখা যাবে।");
+  }, function(err){
+    if(err && err.message === "bad_device") resetDevice();
+    showToast(errText(err));
+  }).then(function(){
+    proposing = false;
+    btn.disabled = false;
+  });
+}
+
+/* ============ শেয়ার লিংক (?src= ও ?area=) ============ */
+function qsGet(name){
+  var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search);
+  if(!m) return null;
+  try{ return decodeURIComponent(m[1].replace(/\+/g, " ")); }catch(e){ return null; }
+}
+function parseQuery(){
+  var a = qsGet("area"), s = qsGet("src");
+  QUERY.area = (a && /^[a-z0-9_]{2,40}$/.test(a)) ? a : null;
+  QUERY.src = (s && /^[A-Za-z0-9_-]{1,24}$/.test(s)) ? s : "";
+}
+function buildShareUrl(areaId, src){
+  var u = SITE_URL + "/?src=" + encodeURIComponent(src || "share");
+  if(areaId && /^[a-z0-9_]{2,40}$/.test(areaId)) u += "&area=" + encodeURIComponent(areaId);
+  return u;
+}
+function buildShareText(rep){
+  var area = findArea(rep.areaId);
+  var name = area ? area.name : "";
+  if(rep.color === "green") return "আমি " + name + "-তে আছি, রাস্তা এখন ফাঁকা! 😌 ঢাকার জ্যাম কোথায় এখন, দেখুন:";
+  return "আমি " + name + "-তে " + LEVELS[rep.color].label + "ে আটকে আছি" +
+         (rep.minutes ? " — " + toBanglaDigits(rep.minutes) + " মিনিট ধরে" : "") + "। ঢাকায় এখন জ্যাম কই, দেখুন:";
+}
+
+function focusArea(id){
+  if(!/^[a-z0-9_]{2,40}$/.test(id)) return;
+  var card = $("areaGrid").querySelector('.card[data-area="' + id + '"]');
+  if(!card) return;
+  try{ card.scrollIntoView({block: "center", behavior: "smooth"}); }catch(e){ card.scrollIntoView(); }
+}
+
+function handleDeepLink(){
+  if(deepLinkDone || !QUERY.area) return;
+  var area = findArea(QUERY.area);
+  if(!area){
+    // অনুমোদিত নতুন এলাকা (p12) হলে প্রস্তাবের তালিকা আসা পর্যন্ত অপেক্ষা
+    if(/^p\d+$/.test(QUERY.area) && configured && !proposalsLoaded && loadState !== "failed") return;
+    deepLinkDone = true;
+    return;
+  }
+  deepLinkDone = true;
+  defaultAreaId = area.id;
+  currentGroupTab = area.group;
+  currentFilter = "all";
+  forEachNode(document.querySelectorAll(".filter-btn"), function(b){
+    b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+  });
+  hlArea = area.id;                            // নীল ঝলক ~৪ সেকেন্ড; এর মধ্যে ডেটা এসে রি-রেন্ডার হলেও থাকে
+  clearTimeout(hlTimer);
+  hlTimer = setTimeout(function(){ hlArea = null; renderGrid(); }, 4500);
+  renderTabs();
+  renderGrid();
+  setTimeout(function(){ focusArea(area.id); }, 150);
+}
+
+/* ============ শেয়ার কার্ড (canvas → <img>) ============ */
+var shareOverlay = $("shareOverlay");
+var shareCanvas = $("shareCanvas");
+var shareImg = $("shareImg");
+
+function drawCenteredWrap(ctx, text, cx, startY, maxWidth, lineHeight){
+  var words = text.split(" ");
+  var line = "";
+  var lines = [];
+  for(var i = 0; i < words.length; i++){
+    var test = line + words[i] + " ";
+    if(ctx.measureText(test).width > maxWidth && line !== ""){
+      lines.push(line.trim());
+      line = words[i] + " ";
+    } else {
+      line = test;
+    }
+  }
+  lines.push(line.trim());
+  var totalH = lines.length * lineHeight;
+  var y = startY - totalH / 2 + lineHeight * 0.7;
+  lines.forEach(function(l, idx){ ctx.fillText(l, cx, y + idx * lineHeight); });
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawShareCard(rep){
+  var ctx = shareCanvas.getContext("2d");
+  var W = shareCanvas.width, H = shareCanvas.height;
+  var lv = LEVELS[rep.color];
+  var area = findArea(rep.areaId);
+  var areaName = area ? area.name : "";
+
+  var colorMap = {
+    green:  ["#0d3d22", "#113a1e", "#1fb866"],
+    yellow: ["#3a2d10", "#2a1f0a", "#f0b429"],
+    red:    ["#3a1414", "#2a0d0d", "#ef4444"]
+  };
+  var c = colorMap[rep.color];
+
+  ctx.clearRect(0, 0, W, H);
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, c[0]);
+  g.addColorStop(1, c[1]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  var glow = ctx.createRadialGradient(W * 0.8, H * 0.15, 20, W * 0.8, H * 0.15, 420);
+  glow.addColorStop(0, c[2] + "55");
+  glow.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "rgba(255,255,255,.75)";
+  ctx.font = "600 34px 'Hind Siliguri', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("🚦 জ্যাম কই?", 60, 110);
+
+  ctx.font = "160px sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(rep.color === "green" ? "😌" : (rep.color === "yellow" ? "😣" : "😭"), W / 2, 400);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 60px 'Hind Siliguri', sans-serif";
+  ctx.textAlign = "center";
+  var headline = rep.color === "green"
+    ? "আমি " + areaName + "-তে আছি, রাস্তা ফাঁকা! 😌"
+    : "আমি " + areaName + "-তে জ্যামে আটকে আছি! " + (rep.color === "yellow" ? "😣" : "😭");
+  drawCenteredWrap(ctx, headline, W / 2, 540, 900, 74);
+
+  ctx.fillStyle = c[2];
+  roundRect(ctx, W / 2 - 240, 740, 480, 110, 55);
+  ctx.fill();
+  ctx.fillStyle = "#06121f";
+  ctx.font = "800 52px 'Hind Siliguri', sans-serif";
+  ctx.textAlign = "center";
+  var bigText = rep.color === "green" ? "এখন রাস্তা ফাঁকা" : (rep.minutes ? toBanglaDigits(rep.minutes) + " মিনিট ধরে" : lv.label);
+  ctx.fillText(bigText, W / 2, 810);
+
+  ctx.fillStyle = "rgba(255,255,255,.12)";
+  roundRect(ctx, W / 2 - 220, 890, 440, 86, 43);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 40px 'Hind Siliguri', sans-serif";
+  ctx.fillText(lv.emoji + " " + lv.label, W / 2, 945);
+
+  ctx.fillStyle = "rgba(255,255,255,.65)";
+  ctx.font = "600 32px 'Hind Siliguri', sans-serif";
+  ctx.fillText("ঢাকার জ্যাম — মানুষের রিপোর্ট থেকে", W / 2, 1075);
+
+  var d = new Date();
+  var dateStr = toBanglaDigits(d.getDate()) + "/" + toBanglaDigits(d.getMonth() + 1) + "/" + toBanglaDigits(d.getFullYear());
+  ctx.font = "500 28px 'Hind Siliguri', sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.fillText(dateStr + " · " + SITE_DOMAIN, W / 2, 1130);
+
+  ctx.font = "500 24px 'Hind Siliguri', sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,.4)";
+  ctx.fillText("জনগণের রিপোর্ট — অফিসিয়াল তথ্য নয়", W / 2, 1190);
+
+  ctx.fillStyle = c[2];
+  ctx.fillRect(0, H - 18, W, 18);
+}
+
+// ক্যানভাসে ফন্ট লোড হয়েছে কি না নিশ্চিত করি (ফন্ট না এলেও ১.৫ সেকেন্ড পরে আঁকা শুরু)
+function prepareFonts(){
+  if(!(document.fonts && document.fonts.load)) return Promise.resolve();
+  var specs = ["800 60px 'Hind Siliguri'", "700 40px 'Hind Siliguri'", "600 34px 'Hind Siliguri'", "500 28px 'Hind Siliguri'"];
+  var all = Promise.all(specs.map(function(s){ return document.fonts.load(s, "জ্যাম কই ফাঁকা মিনিট"); }));
+  var timeout = new Promise(function(resolve){ setTimeout(resolve, 1500); });
+  return Promise.race([all, timeout]).then(null, function(){});
+}
+
+function openShareSheet(){
+  var rep = lastSubmitted;
+  if(!isShareable(rep)) return;                    // আন্দোলন / রাস্তা বন্ধ / দুর্ঘটনা… → শেয়ার কার্ড বন্ধ
+  shareImg.removeAttribute("src");
+  shareOverlay.classList.add("show");
+  prepareFonts().then(function(){
+    try{
+      drawShareCard(rep);
+      shareImg.src = shareCanvas.toDataURL("image/png");    // <img> হিসেবে দেখাই — চেপে ধরে সেভ করা যায়
+    }catch(e){
+      showToast("কার্ড তৈরি করা যায়নি");
+    }
+  });
+}
+function closeShareSheet(){ shareOverlay.classList.remove("show"); }
+
+function downloadCard(){
+  var src = shareImg.getAttribute("src") || "";
+  if(src.indexOf("data:image/png") !== 0){ showToast("কার্ড এখনো তৈরি হচ্ছে — একটু অপেক্ষা করুন"); return; }
+  try{
+    var a = document.createElement("a");
+    a.href = src;
+    a.download = "jam-koi-card.png";
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast("ছবি সেভ হচ্ছে। না হলে ছবিতে চেপে ধরে রেখে সেভ করুন।");
+  }catch(err){
+    showToast("ছবিতে চেপে ধরে রেখে সেভ করুন।");
+  }
+}
+
+function shareToFacebook(){
+  var rep = lastSubmitted;
+  if(!isShareable(rep)) return;
+  var text = buildShareText(rep);
+  var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(buildShareUrl(rep.areaId, "fb")) +
+              "&quote=" + encodeURIComponent(text);
+  if(navigator.share){
+    navigator.share({title: "Jam Koi - ঢাকায় এখন জ্যাম কই?", text: text, url: buildShareUrl(rep.areaId, "share")}).then(null, function(err){
+      if(err && err.name === "AbortError") return;      // নিজে বাতিল করলে আর কিছু খুলি না
+      window.open(fbUrl, "_blank", "noopener,width=600,height=500");
+    });
+  } else {
+    window.open(fbUrl, "_blank", "noopener,width=600,height=500");
+  }
+}
+
+/* ============ JK: ভোট (কনফার্ম / রাস্তা খুলেছে) ফোনে মনে রাখা — ৩ ঘণ্টা ============ */
+var VOTES_KEY = "jamkoi_votes_v2", VOTE_MS = 3 * 60 * 60 * 1000, VOTES = {};
+function loadVotes(){
+  var o = loadJSON(VOTES_KEY, {}), t = Date.now(), k;
+  VOTES = {};
+  if(!o || typeof o !== "object" || Array.isArray(o)) return;
+  for(k in o){ if(has(o, k) && typeof o[k] === "number" && t - o[k] < VOTE_MS) VOTES[k] = o[k]; }
+}
+function voted(kind, area){ var k = kind + "|" + area; return has(VOTES, k) && Date.now() - VOTES[k] < VOTE_MS; }
+function setVote(kind, area){ VOTES[kind + "|" + area] = Date.now(); saveJSON(VOTES_KEY, VOTES); }
+
+// আন্দোলন / রাস্তা বন্ধ: কমপক্ষে ২ জনের সমর্থন (২ আলাদা ডিভাইস বা ১ রিপোর্ট + ১ কনফার্ম) না হলে লাল বক্সে আসে না
+function closureOk(areaId, cause){
+  var list = byArea[areaId] || [], s = 0, t = now(), i, r;
+  for(i = 0; i < list.length; i++){ r = list[i]; if(r.cause === cause && t - r.ts <= WIN_SLOW) s += r.confirm + 1; }
+  return s >= 2;
+}
+
+/* ============ JK: সার্চ (ফোনেটিক) ============ */
+function fold(s){
+  var m = {"শ": "স", "ষ": "স", "ণ": "ন", "ী": "ি", "ূ": "ু"};
+  s = String(s).toLowerCase()
+    .replace(/[০-৯]/g, function(d){ return String(d.charCodeAt(0) - 2534); })
+    .replace(/[‌‍\s._-]+/g, "")
+    .replace(/[শষণীূ]/g, function(c){ return m[c]; });
+  return s.replace(/sh/g, "s").replace(/ph/g, "f").replace(/([kgcjtdb])h/g, "$1").replace(/z/g, "j")
+          .replace(/w/g, "o").replace(/o/g, "a").replace(/ee/g, "i").replace(/(.)\1+/g, "$1");
+}
+var ALIAS = {
+  airport: "bimanbandar bimanbondor biman", uttara: "uttora", gabtoli: "gabtali gabotoli", jatrabari: "jatrabary",
+  mohakhali: "mahakhali", farmgate: "farmget", shahbag: "shahbagh sahbag", gulistan: "gulistaan", sadarghat: "sodorghat",
+  motijheel: "motijil", mirpurroad: "mirpur road", mohammadpur: "muhammadpur", dhanmondi: "dhanmandi",
+  karwanbazar: "karwan bazar kawranbazar", banglamotor: "bangla motor", newmarket: "new market", elephantroad: "elephant road",
+  pressclub: "press club", sciencelab: "science lab", bashundhara: "basundhara", sayedabad: "saidabad", demra: "dumra"
+};
+function matchArea(a, q){
+  var f = fold(q), al = ALIAS[a.id];
+  if(!f) return false;
+  return fold(a.id).indexOf(f) >= 0 || fold(a.name).indexOf(f) >= 0 || (!!al && fold(al).indexOf(f) >= 0);
+}
+
+// ছোট সারি: এলাকা + অবস্থা
+function miniRow(a, extra){
+  var st = areaState(a), live = st.kind === "fresh" || st.kind === "tentative" || st.kind === "stale";
+  var txt = live
+    ? levelLabel(st.level, st.cause) + (st.kind === "tentative" ? " · যাচাই হয়নি" : "") + (st.kind === "stale" ? " · পুরনো" : "")
+    : "তথ্য নেই";
+  return '<div class="mini ' + (live ? "lv-" + st.level : "lv-none") + '" data-jump="' + escapeHtml(a.id) + '">' +
+         '<span class="mdot"></span><b>' + escapeHtml(a.name) + '</b>' +
+         '<span class="mt">' + escapeHtml(txt) + (extra ? " · " + escapeHtml(extra) : "") + '</span></div>';
+}
+
+function jumpTo(id){
+  var a = findArea(id);
+  if(!a) return;
+  currentGroupTab = a.group;
+  currentFilter = "all";
+  forEachNode(document.querySelectorAll(".filter-btn"), function(b){ b.classList.toggle("active", b.getAttribute("data-filter") === "all"); });
+  hlArea = id;
+  clearTimeout(hlTimer);
+  hlTimer = setTimeout(function(){ hlArea = null; renderGrid(); }, 4500);
+  renderTabs();
+  renderGrid();
+  setTimeout(function(){ focusArea(id); }, 100);
+}
+
+function renderSearch(){
+  var q = $("jkSearch").value, box = $("jkSearchRes");
+  if(!q.replace(/\s/g, "")){ box.innerHTML = ""; return; }
+  var L = allAreas().filter(function(a){ return matchArea(a, q); }).slice(0, 8);
+  box.innerHTML = L.length ? L.map(function(a){ return miniRow(a); }).join("") : '<div class="empty-msg">কোনো এলাকা পাওয়া যায়নি</div>';
+}
+
+/* ============ JK: প্রিয় এলাকা (শুধু এই ফোনের localStorage, সর্বোচ্চ ৫) ============ */
+var FAV_KEY = "jamkoi_fav_v1";
+function favs(){
+  var f = loadJSON(FAV_KEY, []);
+  if(!Array.isArray(f)) return [];
+  return f.filter(function(x){ return typeof x === "string" && /^[a-z0-9_]{2,40}$/.test(x); }).slice(0, 5);
+}
+function toggleFav(id){
+  if(!/^[a-z0-9_]{2,40}$/.test(id || "")) return;
+  var f = favs(), i = f.indexOf(id);
+  if(i >= 0) f.splice(i, 1);
+  else {
+    if(f.length >= 5){ showToast("সর্বোচ্চ ৫টি প্রিয় এলাকা রাখা যায়"); return; }
+    f.push(id);
+  }
+  saveJSON(FAV_KEY, f);
+  renderAll();
+}
+function renderFavs(){
+  var f = favs().map(findArea).filter(Boolean), el = $("jkFav");
+  el.innerHTML = f.length
+    ? '<div class="section-title"><h2>⭐ আমার প্রিয় এলাকা</h2><span>শুধু এই ফোনে থাকে</span></div>' + f.map(function(a){ return miniRow(a); }).join("")
+    : "";
+}
+
+/* ============ JK: এখন সবচেয়ে খারাপ ৫ এলাকা (শুধু যাচাইকৃত) ============ */
+function renderTop(){
+  var L = [];
+  allAreas().forEach(function(a){
+    var s = areaState(a);
+    if(s.kind === "fresh" && s.level !== "green") L.push({a: a, k: (s.level === "red" ? 1000 : 500) + s.seen * 10 - s.mins});
+  });
+  L.sort(function(x, y){ return y.k - x.k; });
+  L = L.slice(0, 5);
+  $("jkTop").innerHTML = L.length ? L.map(function(x){ return miniRow(x.a); }).join("") : '<div class="empty-msg">এখন যাচাইকৃত জ্যামের রিপোর্ট নেই</div>';
+}
+
+/* ============ JK: আমার কাছের এলাকা (বাটনে চাপলেই লোকেশন; RAM-এ হিসাব; কিছু পাঠানো/সংরক্ষণ হয় না) ============ */
+var GEO = {
+  uttara:[23.8759,90.3795], airport:[23.8513,90.4084], banani:[23.7937,90.4066], gulshan:[23.7925,90.4153],
+  mirpur10:[23.8069,90.3685], mirpur1:[23.7956,90.3537], mohakhali:[23.7776,90.4056], farmgate:[23.7561,90.3872],
+  shahbag:[23.7389,90.3958], motijheel:[23.7333,90.4172], gulistan:[23.7231,90.4086], sadarghat:[23.7088,90.4072],
+  jatrabari:[23.7104,90.4349], khilgaon:[23.7513,90.4285], bashundhara:[23.8193,90.4526], malibagh:[23.7489,90.4126],
+  rampura:[23.7616,90.4268], badda:[23.7806,90.4262], mohammadpur:[23.7662,90.3586], dhanmondi:[23.7461,90.3742],
+  mirpurroad:[23.7585,90.3680], gabtoli:[23.7786,90.3427], savar:[23.8583,90.2667], gazipur:[23.9999,90.4203],
+  karwanbazar:[23.7512,90.3933], tejgaon:[23.7644,90.3935], kakrail:[23.7397,90.4128], paltan:[23.7340,90.4125],
+  nayapaltan:[23.7370,90.4146], pressclub:[23.7316,90.4120], sciencelab:[23.7390,90.3830], moghbazar:[23.7507,90.4045],
+  sayedabad:[23.7100,90.4263], banglamotor:[23.7460,90.3950], katabon:[23.7390,90.3965], matsyabhaban:[23.7335,90.4020],
+  asadgate:[23.7690,90.3730], manikmiaavenue:[23.7650,90.3780], newmarket:[23.7330,90.3850], elephantroad:[23.7390,90.3880],
+  mirpur11:[23.8180,90.3650], mirpur12:[23.8280,90.3660], prashikamor:[23.8330,90.3550], demra:[23.7230,90.4850],
+  dolairpar:[23.7050,90.4450], mouchak:[23.7455,90.4087], konabari:[23.9850,90.3200], kaliakair:[24.0750,90.2200],
+  gazaria:[23.5870,90.6070], meghnagomti:[23.5900,90.7050], daudkandi:[23.5390,90.7160], ashuganj:[24.0270,91.0170],
+  bishwaroad:[23.8470,90.4050], madhabpur:[24.1000,91.2400]
+};
+function hav(la1, lo1, la2, lo2){
+  var R = 6371, rad = Math.PI / 180, dla = (la2 - la1) * rad, dlo = (lo2 - lo1) * rad;
+  var a = Math.sin(dla / 2) * Math.sin(dla / 2) + Math.cos(la1 * rad) * Math.cos(la2 * rad) * Math.sin(dlo / 2) * Math.sin(dlo / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function nearby(){
+  var box = $("jkNearRes");
+  if(!navigator.geolocation){ box.textContent = "এই ব্রাউজারে লোকেশন সুবিধা নেই। উপরের সার্চ ব্যবহার করুন।"; return; }
+  box.textContent = "লোকেশন খোঁজা হচ্ছে…";
+  navigator.geolocation.getCurrentPosition(function(p){
+    var la = p.coords.latitude, lo = p.coords.longitude, L = [];
+    allAreas().forEach(function(a){ var g = GEO[a.id]; if(g) L.push({a: a, d: hav(la, lo, g[0], g[1])}); });
+    L.sort(function(x, y){ return x.d - y.d; });
+    L = L.slice(0, 5);
+    box.innerHTML = L.map(function(x){ return miniRow(x.a, toBanglaDigits(x.d.toFixed(1)) + " কিমি"); }).join("") +
+                    '<div class="private-note">আপনার লোকেশন সংরক্ষণ বা সার্ভারে পাঠানো হয় না। দূরত্ব আনুমানিক।</div>';
+    la = lo = null;
+  }, function(){
+    box.textContent = "লোকেশন পাওয়া যায়নি — অনুমতি দিন অথবা এলাকা সার্চ করুন।";
+  }, {enableHighAccuracy: false, timeout: 8000, maximumAge: 60000});
+}
+
+/* ============ JK: বৃষ্টি মোড (৯০ মিনিটে ৩+ জলাবদ্ধতার রিপোর্টে নিজে থেকে চালু) ============ */
+var rainManual = null;
+var METRO = {uttara:1, mirpur10:1, mirpur11:1, farmgate:1, karwanbazar:1, shahbag:1, motijheel:1};
+var FLY = {mohakhali:1, banani:1, moghbazar:1, mouchak:1, malibagh:1, khilgaon:1, jatrabari:1, gulistan:1, farmgate:1, banglamotor:1};
+function rainCount(){
+  var n = 0, t = now();
+  reports.forEach(function(r){ if(r.cause === "waterlogging" && t - r.ts <= WIN_SLOW) n++; });
+  return n;
+}
+function renderRain(){
+  var el = $("jkRain");
+  if(!everLoaded){ el.innerHTML = ""; return; }
+  var n = rainCount(), on = rainManual === null ? n >= 3 : rainManual;
+  var h = '<div class="section-title"><h2>🌧️ বৃষ্টি মোড</h2><button type="button" class="rainbtn" data-rain="1">' + (on ? "চালু · বন্ধ করুন" : "বন্ধ · চালু করুন") + '</button></div>';
+  if(on){
+    var L = [];
+    allAreas().forEach(function(a){
+      var s = areaState(a);
+      if((s.kind === "fresh" || s.kind === "tentative") && s.cause === "waterlogging") L.push({a: a, k: (s.kind === "fresh" ? 1000 : 0) + s.seen});
+    });
+    L.sort(function(x, y){ return y.k - x.k; });
+    h += '<div class="grid-note">গত ৯০ মিনিটে জলাবদ্ধতার রিপোর্ট: ' + toBanglaDigits(n) + 'টি · 🚇 মেট্রোরেল রুট · 🌉 ফ্লাইওভার এলাকা</div>';
+    h += L.length
+      ? L.slice(0, 8).map(function(x){ return miniRow(x.a, ((METRO[x.a.id] ? "🚇" : "") + (FLY[x.a.id] ? "🌉" : "")).replace(/^$/, "")); }).join("")
+      : '<div class="empty-msg">জলাবদ্ধ এলাকার তথ্য নেই</div>';
+  }
+  el.innerHTML = h;
+}
+
+/* ============ JK: করিডর SVG (পরিকল্পিত চিত্র — নেভিগেশন ম্যাপ নয়) ============ */
+var COL = {green: "#1fb866", yellow: "#f0b429", red: "#ef4444"};
+var SPINES = [
+  ["উত্তরা – মতিঝিল",       ["uttara", "airport", "banani", "mohakhali", "karwanbazar", "shahbag", "motijheel"]],
+  ["মিরপুর – নিউ মার্কেট",    ["mirpur12", "mirpur10", "mirpur1", "asadgate", "sciencelab", "newmarket"]],
+  ["বাড্ডা – যাত্রাবাড়ী",     ["badda", "rampura", "malibagh", "kakrail", "paltan", "gulistan", "jatrabari"]],
+  ["সাভার – ধানমন্ডি",        ["savar", "gabtoli", "mohammadpur", "dhanmondi", "newmarket"]]
+];
+function renderMap(){
+  var el = $("jkMap"), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  function sv(tag, at, txt){
+    var e = document.createElementNS(NS, tag), k;
+    for(k in at){ if(has(at, k)) e.setAttribute(k, at[k]); }
+    if(txt != null) e.textContent = txt;
+    svg.appendChild(e);
+    return e;
+  }
+  svg.setAttribute("viewBox", "0 0 360 300");
+  svg.setAttribute("width", "100%");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "প্রধান করিডরের পরিকল্পিত চিত্র");
+  SPINES.forEach(function(sp, si){
+    var y = 46 + si * 72, ids = sp[1], n = ids.length;
+    sv("text", {x: 12, y: y - 26, "font-size": 10.5, "font-weight": 800, fill: "currentColor"}, sp[0]);
+    sv("line", {x1: 18, y1: y, x2: 342, y2: y, stroke: "currentColor", "stroke-opacity": ".3", "stroke-width": 4, "stroke-linecap": "round"});
+    ids.forEach(function(id, i){
+      var a = findArea(id), x = 26 + i * (308 / (n - 1)), st = a ? areaState(a) : {kind: "none"};
+      var live = st.kind === "fresh" || st.kind === "tentative" || st.kind === "stale";
+      var c = sv("circle", {cx: x, cy: y, r: 7, fill: live ? COL[st.level] : "#5e6f82", "fill-opacity": st.kind === "stale" ? ".45" : "1",
+                            stroke: st.kind === "tentative" ? "#fff" : "none", "stroke-width": 1.5, "stroke-dasharray": "2 2"});
+      if(a){ c.style.cursor = "pointer"; c.addEventListener("click", function(){ jumpTo(id); }); }
+      sv("text", {x: x, y: y + (i % 2 ? 24 : -11), "text-anchor": "middle", "font-size": 8.5, fill: "currentColor"}, a ? a.name : id);
+    });
+  });
+  el.textContent = "";
+  el.appendChild(svg);
+  var note = document.createElement("div");
+  note.className = "private-note";
+  note.textContent = "Schematic map, not navigation map — পরিকল্পিত চিত্র, রাস্তার আসল ম্যাপ নয়। ধূসর = তথ্য নেই; ফাঁপা ধারের বৃত্ত = যাচাই হয়নি।";
+  el.appendChild(note);
+}
+
+/* ============ JK: ?mode=digest — ১০৮০×১৩৫০ PNG (শুধু আসল, যাচাইকৃত তথ্য) ============ */
+function showDigest(){
+  var d = new Date(now() + 6 * 3600000), h = d.getUTCHours(), mi = d.getUTCMinutes(), F = "'Hind Siliguri', sans-serif", L = [];
+  var part = h < 5 ? "রাত" : h < 12 ? "সকাল" : h < 16 ? "দুপুর" : h < 18 ? "বিকাল" : h < 20 ? "সন্ধ্যা" : "রাত";
+  allAreas().forEach(function(a){
+    var s = areaState(a);
+    if(s.kind === "fresh" && s.cause === "jam" && s.level !== "green") L.push({a: a, s: s, k: (s.level === "red" ? 200 : 100) + Math.min(s.seen, 10) * 5 - Math.min(s.mins, 45)});
+  });
+  L.sort(function(p, q){ return q.k - p.k; });
+  L = L.slice(0, 5);
+  var c = document.createElement("canvas"), x = c.getContext("2d"), g;
+  c.width = 1080; c.height = 1350;
+  g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#0b0f14"); g.addColorStop(1, "#1a222c");
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = "#fff"; x.textAlign = "left";
+  x.font = "700 52px " + F; x.fillText("🚦 জ্যাম কই", 70, 110);
+  x.font = "800 70px " + F; x.fillText("আজ " + part + " " + toBanglaDigits(h % 12 || 12) + "টায়", 70, 230);
+  x.font = "700 54px " + F; x.fillText(L.length ? "ঢাকার সবচেয়ে জ্যাম " + toBanglaDigits(L.length) + " এলাকা" : "ঢাকার জ্যাম", 70, 305);
+  if(!L.length){ x.textAlign = "center"; x.font = "800 80px " + F; x.fillText("তথ্য অপর্যাপ্ত", 540, 700); x.textAlign = "left"; }
+  L.forEach(function(r, i){
+    var y = 380 + i * 165;
+    x.fillStyle = r.s.level === "red" ? "#ef4444" : "#f0b429"; x.fillRect(70, y, 16, 130);
+    x.fillStyle = "#fff"; x.font = "800 60px " + F; x.fillText(toBanglaDigits(i + 1) + ". " + r.a.name, 110, y + 60);
+    x.fillStyle = "#cbd5e1"; x.font = "500 38px " + F;
+    x.fillText((r.s.level === "red" ? "ভয়াবহ জ্যাম" : "মাঝারি জ্যাম") + (r.s.badge === "high" ? " · ✓✓" : r.s.badge === "verified" ? " · ✓" : "") +
+               " · " + (r.s.mins < 1 ? "এইমাত্র" : toBanglaDigits(r.s.mins) + " মিনিট আগে"), 110, y + 115);
+  });
+  x.fillStyle = "#94a3b8"; x.font = "500 32px " + F;
+  x.fillText("জনগণের অযাচাইকৃত রিপোর্ট — অফিসিয়াল নয়। যাত্রার আগে যাচাই করে নিন।", 70, 1235);
+  x.fillText("তথ্য: " + toBanglaDigits(("0" + h).slice(-2) + ":" + ("0" + mi).slice(-2)) + " পর্যন্ত · " + SITE_DOMAIN, 70, 1290);
+  var o = document.createElement("div"), im = document.createElement("img"), a = document.createElement("a"), cl = document.createElement("button");
+  o.style.cssText = "position:fixed;inset:0;z-index:10000;background:#0b0f14;overflow:auto;padding:12px;text-align:center;color:#fff";
+  im.src = c.toDataURL("image/png"); im.alt = "দৈনিক স্ন্যাপশট";
+  im.style.cssText = "width:100%;max-width:540px;height:auto;display:block;margin:0 auto 12px";
+  a.href = im.src; a.download = "jamkoi-digest.png"; a.textContent = "⬇️ PNG ডাউনলোড"; a.style.cssText = "color:#fff;margin-right:16px";
+  cl.type = "button"; cl.textContent = "✕ বন্ধ করুন"; cl.onclick = function(){ o.remove(); };
+  o.appendChild(im); o.appendChild(a); o.appendChild(cl);
+  document.body.appendChild(o);
+}
+
+/* ============ JK: শর্তাবলী (Terms) ============ */
+function openTerms(){
+  var c = $("termsContact");
+  c.textContent = "";
+  if(/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(CONTACT_EMAIL)){
+    var a = document.createElement("a");
+    a.href = "mailto:" + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
+    c.appendChild(document.createTextNode("সংশোধন বা অপসারণের অনুরোধ: "));
+    c.appendChild(a);
+  } else {
+    c.textContent = "সংশোধন বা অপসারণের যোগাযোগ-ইমেইল শীঘ্রই যোগ করা হবে।";
+  }
+  $("termsOverlay").classList.add("show");
+  try{ if(location.pathname !== "/terms" && location.hash !== "#terms") history.replaceState(null, "", location.pathname + location.search + "#terms"); }catch(e){}
+}
+function closeTerms(){
+  $("termsOverlay").classList.remove("show");
+  try{
+    if(location.pathname === "/terms") history.replaceState(null, "", "/");
+    else if(location.hash === "#terms") history.replaceState(null, "", location.pathname + location.search);
+  }catch(e){}
+}
+
+/* ============ JK: ক্লিক, শুরু, লোডের পরে ============ */
+function onJump(e){
+  var n = e.target, on;
+  while(n && n !== document){
+    if(n.getAttribute){
+      if(n.getAttribute("data-rain")){
+        on = rainManual === null ? rainCount() >= 3 : rainManual;
+        rainManual = !on;
+        renderRain();
+        return;
+      }
+      var j = n.getAttribute("data-jump");
+      if(j){ jumpTo(j); return; }
+    }
+    n = n.parentNode;
+  }
+}
+function jkBind(){
+  loadVotes();
+  $("jkSearch").addEventListener("input", renderSearch);
+  $("jkNearBtn").addEventListener("click", nearby);
+  ["jkTop", "jkFav", "jkSearchRes", "jkNearRes", "jkRain"].forEach(function(id){ $(id).addEventListener("click", onJump); });
+  $("termsLink").addEventListener("click", function(e){ e.preventDefault(); openTerms(); });
+  $("termsLink2").addEventListener("click", function(e){ e.preventDefault(); openTerms(); });
+  $("closeTermsBtn").addEventListener("click", closeTerms);
+  $("termsOverlay").addEventListener("click", function(e){ if(e.target === $("termsOverlay")) closeTerms(); });
+  window.addEventListener("hashchange", function(){ if(location.hash === "#terms") openTerms(); });
+}
+function jkStart(){
+  DIGEST = /[?&]mode=digest(&|$)/.test(location.search);
+  if(location.pathname === "/terms" || location.hash === "#terms") openTerms();
+  if("serviceWorker" in navigator && location.protocol === "https:"){
+    var reg = function(){ navigator.serviceWorker.register("sw.js").then(null, function(){}); };
+    if(document.readyState === "complete") reg(); else window.addEventListener("load", reg);
+  }
+}
+function jkAfterLoad(){
+  if(DIGEST && !digestDone){
+    digestDone = true;
+    setTimeout(function(){ prepareFonts().then(showDigest); }, 300);
+  }
+}
+
+/* ============ INIT ============ */
+function bindEvents(){
+  // ট্যাব
+  $("tabsRow").addEventListener("click", function(e){
+    var b = closestBy(e.target, "tab-btn");
+    if(!b) return;
+    currentGroupTab = b.getAttribute("data-group");
+    renderTabs();
+    renderGrid();
+  });
+  // লেভেল ফিল্টার
+  $("filterRow").addEventListener("click", function(e){
+    var b = closestBy(e.target, "filter-btn");
+    if(!b) return;
+    forEachNode(document.querySelectorAll(".filter-btn"), function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    currentFilter = b.getAttribute("data-filter");
+    renderGrid();
+  });
+  // আন্দোলন/রাস্তা বন্ধ ফিল্টার
+  $("protestFilterRow").addEventListener("click", function(e){
+    var b = closestBy(e.target, "pf-btn");
+    if(!b) return;
+    forEachNode(document.querySelectorAll(".pf-btn"), function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    protestFilter = b.getAttribute("data-pf");
+    renderProtestSection();
+  });
+  // কার্ডে চাপ → রিপোর্ট শিট
+  $("areaGrid").addEventListener("click", function(e){
+    var fv = closestBy(e.target, "fav");
+    if(fv){ toggleFav(fv.getAttribute("data-fav")); return; }
+    var card = closestBy(e.target, "card");
+    if(card) openReportSheet(card.getAttribute("data-area"));
+  });
+  // কনফার্ম
+  $("feedList").addEventListener("click", onConfirmClick);
+  $("protestList").addEventListener("click", onConfirmClick);
+  // ব্যানারের "আবার চেষ্টা"
+  $("netBanner").addEventListener("click", function(e){
+    if(e.target && e.target.getAttribute && e.target.getAttribute("data-retry")){ pollFails = 0; lastHash = null; loadAll(true).then(schedulePoll); }
+  });
+
+  // রিপোর্ট শিট
+  $("fabReportBtn").addEventListener("click", function(){ openReportSheet(defaultAreaId); });
+  $("closeReportBtn").addEventListener("click", closeReportSheet);
+  reportOverlay.addEventListener("click", function(e){ if(e.target === reportOverlay) closeReportSheet(); });
+  areaSelect.addEventListener("change", function(){
+    selectedArea = areaSelect.value;
+    updateRateNote();
+    updateSubmitState();
+  });
+  causeSelect.addEventListener("change", function(){
+    selectedCause = has(CAUSES, causeSelect.value) ? causeSelect.value : "jam";
+    applyCategory();
+  });
+  $("levelChoice").addEventListener("click", function(e){
+    var btn = closestBy(e.target, "lv-opt");
+    if(!btn || btn.disabled) return;
+    selectedLevel = btn.getAttribute("data-lv");
+    forEachNode(levelBtns, function(b){ b.classList.toggle("sel", b === btn); });
+    applyCategory();
+  });
+  $("minusBtn").addEventListener("click", function(){ setMinutes(parseInt(minuteSlider.value, 10) - 5); });
+  $("plusBtn").addEventListener("click", function(){ setMinutes(parseInt(minuteSlider.value, 10) + 5); });
+  minuteSlider.addEventListener("input", function(){ minuteNum.textContent = toBanglaDigits(minuteSlider.value); });
+  submitBtn.addEventListener("click", submitReport);
+
+  // এলাকা প্রস্তাব
+  $("addAreaBtn").addEventListener("click", function(){
+    newAreaName.value = "";
+    newAreaDistrict.value = "dhaka";
+    addAreaOverlay.classList.add("show");
+  });
+  $("closeAddAreaBtn").addEventListener("click", function(){ addAreaOverlay.classList.remove("show"); });
+  addAreaOverlay.addEventListener("click", function(e){ if(e.target === addAreaOverlay) addAreaOverlay.classList.remove("show"); });
+  $("submitAreaBtn").addEventListener("click", submitProposal);
+
+  // শেয়ার
+  $("closeShareBtn").addEventListener("click", closeShareSheet);
+  shareOverlay.addEventListener("click", function(e){ if(e.target === shareOverlay) closeShareSheet(); });
+  $("reportAgainBtn").addEventListener("click", function(){
+    closeShareSheet();
+    setTimeout(function(){ openReportSheet(defaultAreaId); }, 200);
+  });
+  $("dlShareBtn").addEventListener("click", downloadCard);
+  $("fbShareBtn").addEventListener("click", shareToFacebook);
+
+  window.addEventListener("online", function(){ pollFails = 0; loadAll(false).then(schedulePoll); });
+}
+
+function init(){
+  OLD_KEYS.forEach(lsDel);                     // আগের সংস্করণের ভুয়া/ডেমো ডেটা মুছে ফেলি
+  CONFIRMED = loadJSON(CONFIRMED_KEY, []);
+  MINE = loadJSON(MINE_KEY, []);
+  if(!Array.isArray(CONFIRMED)) CONFIRMED = [];
+  if(!Array.isArray(MINE)) MINE = [];
+
+  checkConfig();
+  parseQuery();
+  var qArea = QUERY.area ? findArea(QUERY.area) : null;
+  if(qArea){ currentGroupTab = qArea.group; defaultAreaId = qArea.id; }
+
+  fillCauseSelect();
+  fillAltSelect();
+  fillDistrictSelect();
+  bindEvents();
+  jkBind();
+
+  renderClock();
+  renderAll();
+  handleDeepLink();
+
+  setInterval(renderClock, 1000);
+  setInterval(renderAll, 30000);               // "X মিনিট আগে" ও পুরনো-ঝাপসা অবস্থা হালনাগাদ রাখতে
+  startPolling();
+  loadAll(false);
+  jkStart();
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+})();
+</script>
+</body>
+</html>
